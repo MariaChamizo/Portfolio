@@ -1,219 +1,236 @@
-.proyecto-container {
-    margin-top: 24.12px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 33.5px;
-    align-items: start;
+.pagina-proyecto { background: black; }
 
-    @media (max-width: 900px) {
-        grid-template-columns: minmax(0, 1fr);
-        margin-top: 3rem;
-        padding: 0;
-        gap: 20.1px;
+.header-detalle {
+    padding-bottom: min(1.7vw, 2.5vh);
+    @media (max-width: 760px) {
+        .volver-work span { display: none; }
+    }
+    ul li .p-regular:not(:hover) {
+        color: white;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
 
-    @media (max-width: 390px) {
-        margin-top: 1rem;
-    }
-    
+    background: linear-gradient(rgba(black, 0.62), rgba(black, 0.44) 64%, transparent);
+    .logo-listo a:hover #logo-animado path { fill: white; }
 }
 
+.proyecto-container {
+    color: $fondo;
+    font-family: $body;
 
-// IMÁGENES + VÍDEO
-#proyecto-imagenes {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
+    @media (prefers-reduced-motion: no-preference) {
+        &.abriendo-ficha {
+            .ficha-proyecto {
+                transform-origin: center top;
+                transform: scale(calc(0.68 + 0.32 * var(--apertura)));
+                box-shadow: 0 -12px 60px rgba(0, 0, 0, calc(0.18 * (1 - var(--apertura))));
 
-    @media (max-width: 900px) {
-        order: 2;
+                @media (max-width: 760px) {
+                    transform: scale(calc(0.8 + 0.2 * var(--apertura)));
+                }
+            }
+        }
+
+        #proyecto-portada::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: black;
+            opacity: calc(0.32 * var(--apertura, 0));
+            pointer-events: none;
+        }
     }
+}
 
-    img,
-    video {
-        display: block;
+#proyecto-portada {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    background: black;
+
+    img, video {
         width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        aspect-ratio: 4 / 3;
+        height: 100%;
+        display: block;
         object-fit: cover;
     }
 
-    video {
-        height: auto;
-        width: 100%;
-    }
-}
-
-
-// COLUMNA DE INFORMACIÓN
-.info-col {
-    position: fixed;
-    top: 80.4px;
-    margin-left: 60%;
-
-    @media (max-width: 900px) {
-        position: relative;
-        top: 0;
-        margin-left: 0;
-        order: 1;
-        padding: 1rem;
-    }
-
-
-    // ETIQUETAS
-    #proyecto-etiquetas {
-        display: flex;
-        flex-direction: column;
-        gap: 1.34px;
-        margin-bottom: 2rem;
-        margin-top: 2rem;
-        font-weight: 500;
-        color: $negro;
-
-        @media (max-width: 390px) {
-            margin-bottom: 0;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        span {
-            font-family: $body;
-            font-size: 0.67rem;
-            padding: 3.35px 8.04px;
-            border-radius: 20.1px;
-            text-transform: uppercase;
-            color: $negro;
-
-            @media (max-width: 390px) {
-                font-size: 0.7rem;
-                padding: 0;
-                margin: 0;
-            }
-        }
-    }
-
-
-    // HEADER DEL PROYECTO
-    .header-proyecto {
-        margin-bottom: 20.1px;
-
-        @media (max-width: 390px) {
-            margin-bottom: 1rem;
-            margin-top: 2rem;
-        }
-
-        #proyecto-año {
-            font-family: $body;
-            font-size: 1rem;
-            font-weight: 500;
-            color: $acento;
-            margin-bottom: 1.34rem;
-
-            @media (max-width: 768px) {
-                font-size: 1rem;
-                margin-bottom: 1rem;
-                margin-top: 2rem;
-            }
-
-            @media (max-width: 390px) {
-                font-size: 1rem;
-                margin-bottom: 1rem;
-                margin-top: 2rem;
-            }
-        }
-
-
-        #proyecto-titulo {
-            font-family: $tittle;
-            font-size: 3.35rem;
-            line-height: 100%;
-            margin-top: 0.67rem;
-            color: $negro;
-            width: 70%;
-
-            @media (max-width: 900px) {
-                width: 100%;
-            }
-
-            @media (max-width: 390px) {
-                font-size: 3rem;
-            }
-        }
-    }
-
-
-    // DESCRIPCIÓN
-    #proyecto-descripcion {
-        font-family: $body;
-        line-height: 150%;
-        font-size: 0.8rem;
-        max-width: 450px;
-        color: $negro;
-
-        @media (max-width: 900px) {
-            max-width: 100%;
-        }
-
-        @media (max-width: 390px) {
-            font-size: 0.8rem;
-            margin-top: 2rem;
-            margin-bottom: 3rem;
-        }
-    }
-
-    #proyecto-enlace,
-    .enlace-externo {
-        margin-top: 1rem;
-        display: none; 
-        font-family: $body;
-        line-height: 150%;
-        font-size: 0.8rem;
-        font-weight: bold;
-        max-width: 450px;
-        color: $negro;
+    .sonido-portada {
+        position: absolute;
+        z-index: 1;
+        right: 4.7%;
+        bottom: max(4vh, env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 0 1rem;
+        border: 1px solid currentColor;
+        background: rgba(0, 0, 0, 0.55);
+        color: white;
+        font: 600 13px $body;
         text-transform: uppercase;
-        text-decoration: underline;
-        text-decoration-color: $negro;
-        transition: color 0.3s ease;
+        transition: background-color 0.2s, border-color 0.2s;
 
-        @media (max-width: 900px) {
-            max-width: 100%;
+        &[aria-pressed="true"], &:hover {
+            background: $acento;
+            border-color: $acento;
         }
 
-        @media (max-width: 390px) {
-            font-size: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        &:hover {
-            color: $acento;
-            text-decoration-color: $acento;
-        }
+        &:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     }
+
+    video[controls] + .sonido-portada { bottom: 5rem; }
 }
 
+.ficha-proyecto {
+    position: relative;
+    background: black;
+    min-height: 100vh;
 
-// BOTÓN VOLVER
-.back-btn {
-    display: inline-block;
-    margin-bottom: 26.8px;
-    font-size: 1.34rem;
-    text-decoration: none;
-    color: $negro;
-    transition: transform 0.3s ease;
-
-    @media (max-width: 390px) {
-        margin-bottom: 13.4px;
-        font-size: 1rem;
+    .datos-proyecto {
+        display: grid;
+        grid-template-columns: 49% 51%;
+        align-items: start;
+        row-gap: 2.4vw;
+        padding: 5vw 4.7vw 6vw 2.4vw;
+        padding-top: max(5vw, var(--espacio-menu, 0px));
+        font-size: max(15px, 1.06vw);
+        line-height: 1.4;
     }
 
-    &:hover {
-        transform: translateX(-6.7px);
+    #proyecto-titulo {
+        max-width: 13em;
+        padding-right: 1em;
+        font: italic 400 max(36px, 3.35vw)/1.22 $serif;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+    }
+
+    .vistazo-proyecto {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: 0.55fr 1.15fr 1.3fr;
+        gap: 2vw;
+        margin-top: 2.5vw;
+        text-transform: uppercase;
+        font: 600 max(12px, 0.94vw)/1.4 $body;
+        dt { color: #aaa; margin-bottom: 0.45em; font-weight: 500; }
+        dd { margin: 0; overflow-wrap: anywhere; }
+    }
+
+    .texto-proyecto {
+        grid-column: 2;
+        font-weight: 400;
+    }
+
+    #proyecto-descripcion {
+        white-space: pre-line;
+
+        p {
+            margin: 0 0 1em;
+            &:last-child { margin-bottom: 0; }
+        }
+    }
+
+    #proyecto-descripcion:not(:empty) + #proyecto-enlace { margin-top: 1.25rem; }
+    #proyecto-enlace:not([hidden]) {
+        display: inline-block;
         color: $acento;
+        border-bottom: 1px solid;
+    }
+
+    .otros-proyectos:not([hidden]) {
+        display: flex;
+        justify-content: space-between;
+        gap: 8vw;
+        padding: 5vw 2.4vw 6vw;
+        font-size: max(14px, 1vw);
+
+        a {
+            max-width: 42%;
+            color: inherit;
+            transition: color 0.25s;
+            &:hover, &:focus-visible { color: $acento; }
+        }
+
+        em {
+            display: block;
+            margin-top: 1em;
+            font: italic max(22px, 1.75vw)/1.22 $serif;
+        }
+
+        .siguiente { text-align: right; }
     }
 }
+
+// Las filas se configuran en infoproyectos.json.
+.fila-proyecto {
+    display: grid;
+    grid-template-columns: var(--reparto, repeat(var(--columnas), minmax(0, 1fr)));
+    align-items: stretch;
+    gap: var(--espacio, 0);
+    background: var(--fondo-fila, transparent);
+    padding-block: var(--espacio, 0);
+    padding-inline: calc((100% - var(--ancho, 100%)) / 2);
+
+    img, video {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: 100vh;
+        max-height: 100svh;
+        aspect-ratio: var(--formato, auto);
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+.fila-proyecto img[src$="/fanzine/8.jpg"] {
+    object-position: center 8%;
+}
+
+#proyecto-portada .media-completa,
+.fila-proyecto .media-completa {
+    object-fit: contain;
+    background-color: var(--fondo-media);
+}
+
+.error-proyecto {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    a { color: $acento; }
+}
+
+@media (max-width: 760px) {
+    .header-detalle { padding-bottom: 3vw; }
+
+    .ficha-proyecto {
+        .datos-proyecto {
+            padding: max(3rem, var(--espacio-menu, 0px)) 5% 3rem;
+            grid-template-columns: 1fr;
+            row-gap: 1.5rem;
+        }
+
+        #proyecto-titulo { padding: 0; font-size: 8vw; }
+        .vistazo-proyecto {
+            grid-column: 1;
+            grid-template-columns: auto 1fr;
+            gap: 1.25rem 12vw;
+            div:last-child { grid-column: 1 / -1; }
+        }
+        .texto-proyecto { grid-column: 1; }
+
+        .otros-proyectos:not([hidden]) {
+            padding: 3rem 5%;
+            font-size: 12px;
+            gap: 4vw;
+            a { max-width: 48%; }
+            em { font-size: 18px; }
+        }
+    }
+}
+

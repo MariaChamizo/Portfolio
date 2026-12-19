@@ -1,0 +1,189 @@
+{
+    "proyectos": [
+        {
+            "titulo": "Bandcamp",
+            "disciplina": "Rediseño de marca y web",
+            "categorias": ["Identidad visual"],
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/bc-1.png",
+                "assets/img/garden/bc-2.png",
+                "assets/img/garden/bc-3.png",
+                "assets/img/garden/bc-5.png"
+            ]
+        },
+        {
+            "titulo": "Armilla",
+            "disciplina": "Diseño editorial y grabado",
+            "categorias": ["Editorial"],
+            "año": 2025,
+            "carrusel": true,
+            "ajustarAlMarco": true,
+            "media": [
+                "assets/img/proyectos/armilla/video principal.mp4",
+                "assets/img/proyectos/armilla/1.jpg",
+                "assets/img/proyectos/armilla/2.jpg",
+                "assets/img/proyectos/armilla/3.jpg",
+                "assets/img/proyectos/armilla/4.jpg",
+                "assets/img/proyectos/armilla/5.jpg"
+            ]
+        },
+        {
+            "titulo": "Diccionario del Diablo ed.Exp",
+            "disciplina": "Editorial",
+            "categorias": ["Editorial"],
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/proyectos/diccionario experimental/v.mp4",
+                "assets/img/proyectos/diccionario experimental/2.jpg",
+                "assets/img/proyectos/diccionario experimental/3.5.jpg",
+                "assets/img/proyectos/diccionario experimental/4.jpg"
+            ]
+        },
+        {
+            "titulo": "Cata la Lata",
+            "disciplina": "Packaging",
+            "categorias": ["Gráfica"],
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/catalalata-1.png",
+                "assets/img/garden/catalalata-2.jpg",
+                "assets/img/garden/catalalata-3.jpg",
+                "assets/img/garden/catalalata-4.jpg"
+            ]
+        },
+        {
+            "titulo": "Pasaporte de barrio",
+            "disciplina": "Diseño Social",
+            "categorias": ["Gráfica"],
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/pasaporte-de-barrio-bar.jpg",
+                "assets/img/garden/pasaporte-de-barrio-panaderia.jpg",
+                "assets/img/garden/pasaporte-de-barrio-pasaporte.jpg"
+            ]
+        },
+        {
+            "titulo": "Biennale de la Danse",
+            "disciplina": "Cartelería",
+            "categorias": ["Gráfica"],
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/biennale-verde.jpg",
+                "assets/img/garden/biennale-3.jpg",
+                "assets/img/garden/biennale-2.jpg",
+                "assets/img/garden/biennale-los3.jpg"
+            ]
+        },
+        {
+            "titulo": "Manifiesto de Diseño",
+            "disciplina": "Diseño editorial y tipografía",
+            "categorias": ["Editorial"],
+            "año": 2024,
+            "carrusel": true,
+            "media": [
+                "assets/img/proyectos/manifiesto diseño/general.jpg",
+                "assets/img/proyectos/manifiesto diseño/v.mp4",
+                "assets/img/proyectos/manifiesto diseño/todo.jpg",
+                "assets/img/proyectos/manifiesto diseño/letras.jpg"
+            ]
+        },
+        {
+            "titulo": "Flores con MediaPipe",
+            "disciplina": "Programación creativa",
+            "categorias": ["Programación"],
+            "año": 2026,
+            "carrusel": false,
+            "media": [
+                "assets/img/garden/mediapipe.mp4"
+            ]
+        },
+        {
+            "titulo": "Umbral",
+            "disciplina": "Plataforma web de tipografía experimental (en proceso)",
+            "categorias": ["Programación"],
+            "año": 2026,
+            "carrusel": false,
+            "media": [
+                "assets/img/garden/umbral.mp4"
+            ]
+        },
+        {
+            "titulo": "Tipografía Animada",
+            "disciplina": "Animación 3D",
+            "categorias": ["Animación"],
+            "año": 2026,
+            "carrusel": true,
+            "media": [
+                "assets/img/proyectos/garden/oruga.mp4",
+                "assets/img/garden/or.boceto.jpeg"
+            ]
+        },
+        {
+            "titulo": "Thicc Stroke",
+            "disciplina": "Promocional",
+            "categorias": ["Animación"],
+            "año": 2026,
+            "carrusel": false,
+            "media": [
+                "assets/img/proyectos/garden/plug.mp4"
+            ]
+        },
+        {
+            "titulo": "La vuelta al mundo en 8 pliegos",
+            "disciplina": "Fanzine",
+            "categorias": ["Editorial"],
+            "año": 2024,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/vuelta-al-mundo-1.jpg",
+                "assets/img/proyectos/vuelta al mundo/2.jpg",
+                "assets/img/proyectos/vuelta al mundo/3.jpg",
+                "assets/img/proyectos/vuelta al mundo/4.jpg",
+                "assets/img/proyectos/vuelta al mundo/5.jpg",
+                "assets/img/garden/vuelta-al-mundo-6.jpg"
+            ]
+        },
+        {
+            "titulo": "La fábrica de la desinformación",
+            "disciplina": "Infografía",
+            "categorias": ["Editorial", "Gráfica"],
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/desinformacion-infografia.jpg",
+                "assets/img/garden/desinformacion-sinmockup.jpg"
+            ]
+        },
+        {
+            "titulo": "Fotocopyarte",
+            "disciplina": "Identidad visual",
+            "categorias": ["Identidad visual"],
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/proyectos/fotocopyarte/foto.png",
+                "assets/img/garden/fotocopyarte-3.jpg",
+                "assets/img/garden/fotocopyarte-4.jpg",
+                "assets/img/garden/fotocopyarte-2.jpg"
+            ]
+        },
+        {
+            "titulo": "Diccionario del Diablo · Edición clásica",
+            "categorias": ["Editorial"],
+            "disciplina": "Editorial",
+            "año": 2025,
+            "carrusel": true,
+            "media": [
+                "assets/img/proyectos/diccionario clasico/v.mp4",
+                "assets/img/proyectos/diccionario clasico/1.jpg",
+                "assets/img/proyectos/diccionario clasico/4.jpg",
+                "assets/img/proyectos/diccionario clasico/5.jpg"
+            ]
+        }
+    ]
+}

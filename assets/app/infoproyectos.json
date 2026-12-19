@@ -2,23 +2,25 @@
   "infoproyectos": [
     {
       "id": "manifiesto",
-      "etiquetas": [
-        "diseño editorial",
-        "tipografía",
-        "fanzine",
-        "experimental",
-        "Adobe Ilustrator",
-        "Adobe Photoshop"
-      ],
+      "rama": "Diseño editorial y tipografía",
+      "programas": ["Illustrator", "Photoshop"],
       "año": "2024",
       "titulo": "Manifiesto de Diseño",
       "url": "proyectobase.html?id=manifiesto",
-      "descripcion": "Este proyecto reúne las palabras clave que definen mi visión del buen diseño, basándose en la idea: “Piensa antes de hablar”. Esta frase representa las etapas del proceso: pensar (análisis, ideación, bocetos y prototipado) y hablar (resultado e interacción con el usuario).El manifiesto se presenta en un vinilo, invitando al usuario a la escucha. Está alojado en una funda tipo díptico con un texto que resulta ilegible a primera vista; aquí, las letras se deslizan en lugar de pasar las páginas. Para revelar el mensaje, el usuario debe extraer las láminas de poliéster e interactuar con el entorno. Al hacerlo, las letras se ordenan y el mensaje se vuelve legible, creando una experiencia de descubrimiento y participación activa en la revelación del manifiesto.",
+      "descripcion": [
+        "Este proyecto reúne las palabras clave que definen mi visión del buen diseño, basándose en la idea: “Piensa antes de hablar”. Esta frase representa las etapas del proceso: pensar (análisis, ideación, bocetos y prototipado) y hablar (resultado e interacción con el usuario).",
+        "El manifiesto se presenta en un vinilo, invitando al usuario a la escucha. Está alojado en una funda tipo díptico con un texto que resulta ilegible a primera vista; aquí, las letras se deslizan en lugar de pasar las páginas.",
+        "Para revelar el mensaje, el usuario debe extraer las láminas de poliéster e interactuar con el entorno. Al hacerlo, las letras se ordenan y el mensaje se vuelve legible, creando una experiencia de descubrimiento y participación activa en la revelación del manifiesto."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/manifiesto diseño/general.jpg"
+      },
+      "grid": [
+        1,
+        2
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/manifiesto diseño/general.jpg"
-        },
         {
           "tipo": "video",
           "src": "assets/img/proyectos/manifiesto diseño/v.mp4"
@@ -35,21 +37,25 @@
     },
     {
       "id": "fotocopyarte",
-      "etiquetas": [
-        "branding",
-        "Adobe Ilustrator",
-        "Adobe InDesign",
-        "Figma"
-      ],
+      "rama": "Identidad visual",
+      "programas": ["Illustrator", "InDesign", "Figma"],
       "año": "2025",
       "titulo": "Identidad Visual Fotocopyarte",
       "url": "proyectobase.html?id=fotocopyarte",
-      "descripcion": "Para Fotocopyarte, empresa de impresión y personalización, desarrollé el diseño gráfico y el análisis estratégico de la marca en estrecha colaboración con los equipos de marketing y desarrollo web. El reto era proyectar una imagen profesional y de total confianza, pero manteniendo una personalidad cercana y amable; para lograrlo, conceptualicé un branding inspirado en la creatividad del sector (cartuchos de tinta, regalos, cámaras y papel), destacando un logotipo cuya tipografía de esquinas curvas evoca sutilmente el doblez de una hoja. Este universo visual se estandarizó en un manual de identidad y se aplicó a múltiples soportes físicos como rótulos, tarjetas de visita y packaging. Además, destaca especialmente la estrategia visual creada para el entorno digital, donde diseñé una línea gráfica para redes sociales altamente coherente y atractiva que logra trasladar a la perfección esa mezcla de profesionalidad y accesibilidad directamente a la audiencia.",
+      "descripcion": [
+        "Para Fotocopyarte, empresa de impresión y personalización, desarrollé el diseño gráfico y el análisis estratégico de la marca en estrecha colaboración con los equipos de marketing y desarrollo web. El reto era proyectar una imagen profesional y de total confianza, pero manteniendo una personalidad cercana y amable; para lograrlo, conceptualicé un branding inspirado en la creatividad del sector (cartuchos de tinta, regalos, cámaras y papel), destacando un logotipo cuya tipografía de esquinas curvas evoca sutilmente el doblez de una hoja.",
+        "Este universo visual se estandarizó en un manual de identidad y se aplicó a múltiples soportes físicos como rótulos, tarjetas de visita y packaging.",
+        "Además, destaca especialmente la estrategia visual creada para el entorno digital, donde diseñé una línea gráfica para redes sociales altamente coherente y atractiva que logra trasladar a la perfección esa mezcla de profesionalidad y accesibilidad directamente a la audiencia."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/fotocopyarte/1.jpg"
+      },
+      "grid": [
+        1,
+        2
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/fotocopyarte/1.jpg"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/fotocopyarte/3.jpg"
@@ -66,22 +72,24 @@
     },
     {
       "id": "biennale",
-      "etiquetas": [
-        "cartel",
-        "serie",
-        "experimental",
-        "Adobe Ilustrator",
-        "Adobe Photoshop"
-      ],
+      "rama": "Cartelería experimental",
+      "programas": ["Illustrator", "Photoshop"],
       "año": "2025",
       "titulo": "Pósters Biennale de la Danse de Lyon",
       "url": "proyectobase.html?id=biennale",
-      "descripcion": "Esta serie de carteles experimentales para la Biennale de la Danse explora la premisa del baile como destructor de barreras. Para capturar la energía del movimiento, desarrollé una tipografía expresiva creada a partir de trazos manuales con tinta china, posteriormente procesados y vectorizados en Illustrator. Esta manipulación gráfica transforma las letras en una metáfora visual de la música, donde el grosor variable representa el volumen, las curvas fluidas simbolizan la melodía y la disposición fragmentada evoca el ritmo. La combinación de esta tipografía gestual con siluetas humanas en acción y una paleta de colores vibrantes da como resultado una composición donde texto y cuerpo bailan juntos, rompiendo los límites del cartel tradicional.",
+      "descripcion": [
+        "Esta serie de carteles experimentales para la Biennale de la Danse explora la premisa del baile como destructor de barreras.",
+        "Para capturar la energía del movimiento, desarrollé una tipografía expresiva creada a partir de trazos manuales con tinta china, posteriormente procesados y vectorizados en Illustrator. Esta manipulación gráfica transforma las letras en una metáfora visual de la música, donde el grosor variable representa el volumen, las curvas fluidas simbolizan la melodía y la disposición fragmentada evoca el ritmo.",
+        "La combinación de esta tipografía gestual con siluetas humanas en acción y una paleta de colores vibrantes da como resultado una composición donde texto y cuerpo bailan juntos, rompiendo los límites del cartel tradicional."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/biennale/los3.png"
+      },
+      "grid": [
+        3
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/biennale/los3.png"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/biennale/verde.png"
@@ -98,22 +106,26 @@
     },
     {
       "id": "mundo",
-      "etiquetas": [
-        "editorial",
-        "fanzine",
-        "tipografía",
-        "Julio Verne",
-        "Adobe InDesign"
-      ],
+      "rama": "Diseño editorial y tipografía",
+      "programas": ["InDesign"],
       "año": "2024",
       "titulo": "Vuelta al Mundo en 8 Pliegos",
       "url": "proyectobase.html?id=mundo",
-      "descripcion": "Este fanzine explora el alfabeto latino alrededor del mundo, mostrando cómo los caracteres no alfabéticos reflejan cultura. Adaptando La vuelta al mundo en 80 días, cada página recorre un país distinto cuidando la adaptación y creación de un nuevo recorrido al estilo de Julio Verne. Inspirado en el diseño de Lucille Tenazas, combina tipografía y transparencias con ilustraciones creadas a partir de los caracteres de cada idioma. Usando papel convencional y poliéster genera capas translúcidas que jerarquizan palabras y dan tridimensionalidad. Con un sentido artesanal, como un cuaderno de viaje, encontramos una encuadernación japonesa con hilo fino casi invisible. Invita al lector a viajar entre culturas y sentir a Julio Verne en cada letra y símbolo.",
+      "descripcion": [
+        "Este fanzine explora el alfabeto latino alrededor del mundo, mostrando cómo los caracteres no alfabéticos reflejan cultura. Adaptando La vuelta al mundo en 80 días, cada página recorre un país distinto cuidando la adaptación y creación de un nuevo recorrido al estilo de Julio Verne.",
+        "Inspirado en el diseño de Lucille Tenazas, combina tipografía y transparencias con ilustraciones creadas a partir de los caracteres de cada idioma. Usando papel convencional y poliéster genera capas translúcidas que jerarquizan palabras y dan tridimensionalidad.",
+        "Con un sentido artesanal, como un cuaderno de viaje, encontramos una encuadernación japonesa con hilo fino casi invisible. Invita al lector a viajar entre culturas y sentir a Julio Verne en cada letra y símbolo."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/vuelta al mundo/1.jpg"
+      },
+      "grid": [
+        2,
+        1,
+        2
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/vuelta al mundo/1.jpg"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/vuelta al mundo/2.jpg"
@@ -138,22 +150,30 @@
     },
     {
       "id": "dtnt",
-      "etiquetas": [
-        "diseño editorial",
-        "investigación",
-        "tipografía",
-        "Museo Nacional de Artes Decorativas",
-        "Adobe Ilustrator, Photopshop, InDesign",
-        "Blender"
-      ],
+      "rama": "Diseño editorial experimental",
+      "programas": ["Illustrator", "Photoshop", "InDesign", "Blender"],
       "año": "2025",
       "titulo": "DTNT (MNAD)",
       "url": "proyectobase.html?id=dtnt",
-      "descripcion": "DTNT es un fanzine experimental que desafía la linealidad temporal cruzando la precisión mecánica de un reloj de Joseph Anton Kosler (s. XIX) con la distentio animi de San Agustín. A través de un recorrido táctil y caótico de capas, troqueles y tipografías fragmentadas, la pieza demuestra que el tiempo no se mide, se siente, es relativo, el pasado, presente y futuro colapsan frente a la inmediatez de la era digital. Esta obra , expuesta en la muestra 'Las líneas del diseño' del Museo Nacional de Artes Decorativas (Madrid, mayo-junio 2026), funciona como un dispositivo de resistencia que culmina en un espejo, atrapando el reflejo del lector para frenar su carrera hacia el futuro y obligarle, de golpe, a habitar el presente.",
-       "enlace": {
+      "descripcion": [
+        "DTNT es un fanzine experimental que desafía la linealidad temporal cruzando la precisión mecánica de un reloj de Joseph Anton Kosler (s. XIX) con la distentio animi de San Agustín.",
+        "A través de un recorrido táctil y caótico de capas, troqueles y tipografías fragmentadas, la pieza demuestra que el tiempo no se mide, se siente, es relativo, el pasado, presente y futuro colapsan frente a la inmediatez de la era digital.",
+        "Esta obra , expuesta en la muestra 'Las líneas del diseño' del Museo Nacional de Artes Decorativas (Madrid, mayo-junio 2026), funciona como un dispositivo de resistencia que culmina en un espejo, atrapando el reflejo del lector para frenar su carrera hacia el futuro y obligarle, de golpe, a habitar el presente."
+      ],
+      "enlace": {
         "texto": "Ver vídeo del proyecto",
         "url": "https://www.youtube.com/watch?v=qQ8MkYBumWs"
-        },
+      },
+      "portada": {
+        "tipo": "video",
+        "src": "assets/img/proyectos/fanzine/v2.mp4"
+      },
+      "grid": [
+        1,
+        2,
+        1,
+        2
+      ],
       "media": [
         {
           "tipo": "video",
@@ -161,79 +181,241 @@
         },
         {
           "tipo": "imagen",
-          "src": "assets/img/proyectos/fanzine/8.jpg"
-        },
-        {
-          "tipo": "imagen",
           "src": "assets/img/proyectos/fanzine/10.jpg"
         },
         {
           "tipo": "imagen",
-          "src": "assets/img/proyectos/fanzine/9.jpg"
+          "src": "assets/img/proyectos/fanzine/9.1.jpg"
+        },
+        {
+          "tipo": "imagen",
+          "src": "assets/img/proyectos/fanzine/8.jpg"
         },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/fanzine/11.jpg"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/fanzine/v3.mp4"
         }
-        
+      ]
+    },
+    {
+      "id": "lalaland",
+      "rama": "Motion graphics",
+      "programas": ["After Effects"],
+      "fondoGaleria": "#090d19",
+      "año": "2026",
+      "titulo": "Títulos de Crédito 'La La Land'",
+      "url": "proyectobase.html?id=lalaland",
+      "descripcion": [
+        "Esta propuesta de títulos de crédito nace del contraste entre la riqueza cromática y musical de *La La Land* y la sobriedad de sus créditos originales. La secuencia reimagina la apertura en algo más de cincuenta segundos, condensando la identidad, el tono y la melancolía de la película sin desvelar ningún giro de su trama.",
+        "Inspirada en el lenguaje geométrico y de tintas planas de Saul Bass, la cartelería clásica de jazz y el Art Déco, la pieza combina dos paletas diferenciadas de día y de noche, la tipografía *TT Modernoir* y la base instrumental de «Planetarium», de Justin Hurwitz. A través de seis precomposiciones conectadas, una estrella actúa como hilo conductor y símbolo de destino que emerge sobre Los Ángeles, se ausenta en el plano cotidiano del apartamento y el atasco, y reaparece saltando sobre un piano hasta encender la farola de la colina y guiar el recorrido hasta el muelle.",
+        "Más allá de la dirección de arte vectorial, el núcleo técnico del proyecto reside en la fusión entre animación y código. En lugar de depender únicamente de fotogramas clave manuales, el movimiento está automatizado mediante expresiones en JavaScript dentro de Adobe After Effects, abarcando desde el parpadeo de neón de los rótulos y los saltos sincronizados con marcadores musicales hasta la iluminación reactiva de las teclas, el vaivén del mar y el seguimiento de cámara final, lo que logra un ritmo preciso, orgánico y completamente fiel a la partitura."
+      ],
+      "enlace": {
+        "texto": "Ver vídeo del proyecto",
+        "url": "https://youtu.be/tq7d_2Jjy28"
+      },
+      "portada": {
+        "tipo": "video",
+        "src": "assets/img/proyectos/lalaland/v1.mp4",
+        "fondo": "#090C1E",
+        "sonido": true
+      },
+      "grid": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "media": [
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/lalaland/v2.mp4"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/lalaland/v3.mp4"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/lalaland/v4.mp4"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/lalaland/v6.mp4"
+        },
+        {
+          "tipo": "imagen",
+          "src": "assets/img/proyectos/lalaland/1.jpg"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/lalaland/v5.mp4"
+        }
       ]
     },
     {
       "id": "fw",
-      "etiquetas": [
-        "audiovisual",
-        "reactivo",
-        "Fashion Week Madrid 2026",
-        "Touch Designer",
-        "Resolume",
-        "Adobe AfterEffects"
-      ],
-      "año": "2025",
-      "titulo": "Visuales FW M26",
+      "rama": "Visuales interactivos y 3D",
+      "programas": ["TouchDesigner", "Resolume", "Blender"],
+      "año": "2026",
+      "titulo": "Visuales Madrid Fashion Week",
       "url": "proyectobase.html?id=fw",
-      "descripcion": "Para la Madrid Fashion Week 2026, codiseñé los visuales del desfile del diseñador Pomperre en un gran proyecto multidisciplinar desarrollado junto a la revista NEO2, la Escuela Superior de Diseño de Madrid y profesionales de escenografía, maquillaje y sonido. Para plasmar la narrativa de la colección, inspirada en El Lago de los Cisnes, creamos una experiencia audiovisual inmersiva y reactiva. La pieza central consistió en un cisne 3D modelado en Blender con texturas de cristal y porcelana, el cual integramos sobre un fondo generativo. Utilizando TouchDesigner y Resolume, programamos un sistema interactivo donde tanto la iluminación del modelado como la profundidad de campo y nitidez de la imagen reaccionaban en tiempo real, resultando en una obra digital viva y dinámica que envolvió y elevó la presentación de la colección. (Fotografía realizada por Marina M. Delgado, Gema Gárper y Jerónimo Álvarez)",
+      "descripcion": [
+        "Los visuales del desfile del diseñador Pomperre para la Madrid Fashion Week 2026 se desarrollaron de forma colaborativa en el marco de un proyecto multidisciplinar junto a la revista NEO2, la Escuela Superior de Diseño de Madrid y profesionales de escenografía, maquillaje y sonido. Para plasmar la narrativa de la colección, inspirada en *El lago de los cisnes*, se creó una experiencia audiovisual inmersiva y reactiva.",
+        "La pieza central consistió en un cisne 3D modelado en Blender con texturas de cristal y porcelana e integrado sobre un fondo generativo. Mediante TouchDesigner y Resolume se programó un sistema interactivo que permitía que la iluminación del modelo, la profundidad de campo y la nitidez de la imagen reaccionasen en tiempo real. El resultado fue una pieza digital dinámica que acompañó la presentación de la colección.",
+        "(Fotografía realizada por Marina M. Delgado, Gema Gárper y Jerónimo Álvarez)"
+      ],
+      "portada": {
+        "tipo": "video",
+        "src": "assets/img/proyectos/fashion/desfile.mp4"
+      },
+      "grid": [
+        {
+          "columnas": 2,
+          "formato": "3 / 2"
+        },
+        {
+          "columnas": 1,
+          "formato": "16 / 9"
+        },
+        {
+          "columnas": 2,
+          "formato": "3 / 2"
+        },
+        {
+          "columnas": 2,
+          "formato": "3 / 2"
+        }
+      ],
       "media": [
         {
+          "tipo": "imagen",
+          "src": "assets/img/proyectos/fashion/8.jpg"
+        },
+        {
           "tipo": "video",
-          "src": "assets/img/proyectos/fashion/desfile.mp4"
+          "src": "assets/img/proyectos/fashion/c2.mp4"
         },
         {
           "tipo": "imagen",
-          "src": "assets/img/proyectos/fashion/6.png"
+          "src": "assets/img/proyectos/fashion/10.jpg"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/fashion/c3.mp4"
         },
         {
           "tipo": "imagen",
-          "src": "assets/img/proyectos/fashion/7.png"
+          "src": "assets/img/proyectos/fashion/9.jpg"
         },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/fashion/2.jpg"
         },
         {
+          "tipo": "video",
+          "src": "assets/img/proyectos/fashion/c1.mp4"
+        }
+      ]
+    },
+    {
+      "id": "bv",
+      "rama": "Audiovisuales interactivos",
+      "programas": ["HTML / CSS / JavaScript", "InDesign"],
+      "año": "2026",
+      "titulo": "Buffet Visual",
+      "url": "proyectobase.html?id=bv",
+      "descripcion": [
+        "*Buffet Visual* es un proyecto experimental híbrido que cuestiona el hábito de comer solos frente a una pantalla, traduciendo el caos alimentario contemporáneo y el *scroll* infinito en la metáfora de un restaurante digital. En un contexto donde 9 de cada 10 personas en España comen acompañadas de un dispositivo, la pieza evidencia cómo la fatiga social y la economía de la atención han sustituido la mesa compartida por un consumo pasivo en piloto automático.",
+        "En el plano digital, una web alojada en GitHub funciona como recepción y carta, mientras una extensión de navegador programada con HTML, CSS y JavaScript asume el rol de camarero. El sistema registra tu actividad mientras comes para servirte un «plato» en movimiento continuo donde los vídeos se agrupan en cinco sabores (amargo, dulce, ácido, salado y umami). Al pedir la cuenta, un ticket transforma el tiempo invertido en el beneficio estimado que generan las grandes plataformas con tu atención.",
+        "En paralelo, un fanzine con las dimensiones de un iPhone 17 (14 × 7 cm), encuadernado con anillas metálicas, vinilos negros, papel texturizado, acetatos y alimentos traducidos a código ASCII, traslada la mecánica del *scroll* al formato táctil. Sus capítulos recorren el tiempo y los sabores perdidos, la comunicación y el desgaste de los vínculos, integrando piezas interactivas como un cadáver exquisito facial con emoticonos de teclado y una conversación de chat pensada para romperse.",
+        "Así, *Buffet Visual* funciona como un espejo incómodo porque no te cobra por lo que comes, sino que te pasa la cuenta del tiempo, el sabor y la presencia real que entregas a la pantalla."
+      ],
+      "portada": {
+        "tipo": "video",
+        "src": "assets/img/proyectos/bufete/vf.mp4"
+      },
+      "grid": [
+        {
+          "columnas": 2,
+          "formato": "3 / 2"
+        },
+        {
+          "columnas": 1,
+          "formato": "16 / 9"
+        },
+        {
+          "columnas": 1,
+          "formato": "16 / 9"
+        },
+        {
+          "columnas": 2,
+          "formato": "3 / 2"
+        },
+        {
+          "columnas": 1,
+          "formato": "16 / 9"
+        },
+        {
+          "columnas": 2,
+          "formato": "3 / 2"
+        }
+      ],
+      "media": [
+        {
           "tipo": "imagen",
-          "src": "assets/img/proyectos/fashion/4.jpg"
+          "src": "assets/img/proyectos/bufete/1.jpg"
+        },
+        {
+          "tipo": "imagen",
+          "src": "assets/img/proyectos/bufete/5.jpg"
+        },
+        {
+          "tipo": "imagen",
+          "src": "assets/img/proyectos/bufete/7.png"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/bufete/vr.mp4"
+        },
+        {
+          "tipo": "imagen",
+          "src": "assets/img/proyectos/bufete/4.jpg"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/bufete/v5.mp4"
+        },
+        {
+          "tipo": "video",
+          "src": "assets/img/proyectos/bufete/mk.mp4"
         }
       ]
     },
     {
       "id": "pasaporte",
-      "etiquetas": [
-        "diseño de servicios",
-        "publicidad",
-        "identidad visual",
-        "Adobe Illustrator",
-        "Procreate",
-        "Adobe InDesign"
-      ],
+      "rama": "Diseño de servicios e identidad visual",
+      "programas": ["Illustrator", "Procreate", "InDesign"],
       "año": "2025",
       "titulo": "Pasaporte de Barrio",
       "url": "proyectobase.html?id=pasaporte",
-      "descripcion": "Desarrollado en codiseño junto a otra diseñadora gráfica, este proyecto consistió en la creación de la identidad visual para 'Pasaporte de Barrio', una iniciativa orientada a fomentar el consumo en el comercio local. Nuestro reto principal fue dotar a este proyecto de una gráfica fresca, divertida y muy amable, pensada específicamente para conectar y acercar el comercio de proximidad a un público joven. Para lograrlo, conceptualizamos y diseñamos todo el ecosistema visual de la iniciativa, declinando la identidad en aplicaciones clave como una campaña estratégica para redes sociales y la gráfica para espacios efímeros o pop-ups. El resultado es una imagen cohesionada y vibrante que revitaliza la percepción de las tiendas de barrio e invita a la participación activa.",
+      "descripcion": [
+        "Desarrollado en codiseño junto a otra diseñadora gráfica, este proyecto consistió en la creación de la identidad visual para 'Pasaporte de Barrio', una iniciativa orientada a fomentar el consumo en el comercio local. Nuestro reto principal fue dotar a este proyecto de una gráfica fresca, divertida y muy amable, pensada específicamente para conectar y acercar el comercio de proximidad a un público joven.",
+        "Para lograrlo, conceptualizamos y diseñamos todo el ecosistema visual de la iniciativa, declinando la identidad en aplicaciones clave como una campaña estratégica para redes sociales y la gráfica para espacios efímeros o pop-ups.",
+        "El resultado es una imagen cohesionada y vibrante que revitaliza la percepción de las tiendas de barrio e invita a la participación activa."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/pasaporte de barrio/pasaporte.png"
+      },
+      "grid": [
+        2
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/pasaporte de barrio/pasaporte.png"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/pasaporte de barrio/panaderia.png"
@@ -246,20 +428,23 @@
     },
     {
       "id": "infografia",
-      "etiquetas": [
-        "infografía",
-        "ilustración de prensa",
-        "Adobe Ilustrator"
-      ],
+      "rama": "Infografía e ilustración de prensa",
+      "programas": ["Illustrator"],
       "año": "2025",
       "titulo": "Fabrica de la Desinformación",
       "url": "proyectobase.html?id=infografia",
-      "descripcion": "Desarrollada íntegramente con Adobe Illustrator, esta infografía de prensa ilustra el impacto de la inteligencia artificial en la creación masiva de contenido fraudulento a través de la metáfora visual de una fábrica automatizada. El proyecto transforma datos estadísticos complejos sobre ética digital en una narrativa gráfica accesible, articulando tres ejes críticos: la discriminación algorítmica, las estafas con deepfakes y la proliferación de noticias falsas. Aprovechando al máximo las herramientas vectoriales del software, diseñé una paleta cromática de alto contraste y logré una integración orgánica de los gráficos de datos en la propia ilustración. Así, la composición guía al espectador desde la materia prima de los sesgos hasta la mentira empaquetada, demostrando una sólida capacidad de síntesis conceptual y jerarquización visual para el entorno editorial.",
+      "descripcion": [
+        "Desarrollada íntegramente con Adobe Illustrator, esta infografía de prensa ilustra el impacto de la inteligencia artificial en la creación masiva de contenido fraudulento a través de la metáfora visual de una fábrica automatizada. El proyecto transforma datos estadísticos complejos sobre ética digital en una narrativa gráfica accesible, articulando tres ejes críticos: la discriminación algorítmica, las estafas con deepfakes y la proliferación de noticias falsas.",
+        "Aprovechando al máximo las herramientas vectoriales del software, diseñé una paleta cromática de alto contraste y logré una integración orgánica de los gráficos de datos en la propia ilustración. Así, la composición guía al espectador desde la materia prima de los sesgos hasta la mentira empaquetada, demostrando una sólida capacidad de síntesis conceptual y jerarquización visual para el entorno editorial."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/desinformación/infografia.png"
+      },
+      "grid": [
+        1
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/desinformación/infografia.png"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/desinformación/sinmockup.png"
@@ -268,21 +453,24 @@
     },
     {
       "id": "catalalata",
-      "etiquetas": [
-        "packaging",
-        "ilustración",
-        "catalalata",
-        "Adobe Illustrator"
-      ],
+      "rama": "Packaging e ilustración",
+      "programas": ["Illustrator"],
       "año": "2025",
       "titulo": "Catalalata 2024",
       "url": "proyectobase.html?id=catalalata",
-      "descripcion": "Para el proyecto Catalalata 2024, diseñé una línea de packaging compuesta por tres envases para conservas de mejillones, sardinas y atún. Bajo un concepto visual fresco y divertido, utilicé la ilustración para descontextualizar los productos, transformándolos en elementos lúdicos propios de escenas playeras, como tomar el sol, surfear o construir castillos de arena. A nivel cromático, apliqué una base monocromática en blanco y negro combinada con un color de acento específico para cada variedad. Esta decisión estratégica permitió lograr un equilibrio perfecto entre un acabado elegante y el carácter cercano y amable que requería la marca.",
+      "descripcion": [
+        "Para el proyecto Catalalata 2024, diseñé una línea de packaging compuesta por tres envases para conservas de mejillones, sardinas y atún. Bajo un concepto visual fresco y divertido, utilicé la ilustración para descontextualizar los productos, transformándolos en elementos lúdicos propios de escenas playeras, como tomar el sol, surfear o construir castillos de arena.",
+        "A nivel cromático, apliqué una base monocromática en blanco y negro combinada con un color de acento específico para cada variedad. Esta decisión estratégica permitió lograr un equilibrio perfecto entre un acabado elegante y el carácter cercano y amable que requería la marca."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/catalalata/catalalata 1.png"
+      },
+      "grid": [
+        1,
+        2
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/catalalata/catalalata 1.png"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/catalalata/catalalata 2.png"
@@ -297,23 +485,26 @@
         }
       ]
     },
-     {
+    {
       "id": "armilla",
-      "etiquetas": [
-        "editorial",
-        "grabados",
-        "encuadernación",
-        "literatura"
-      ],
+      "rama": "Diseño editorial y grabado",
+      "programas": [],
       "año": "2025",
       "titulo": "Armilla - Ciudades Invisibles de Ítalo Calvino",
       "url": "proyectobase.html?id=armilla",
-      "descripcion": "Fanzine experimental inspirado en Armilla, una de las Ciudades Invisibles de Italo Calvino, donde el agua y las mujeres forman parte de un paisaje suspendido entre lo real y lo imaginario. A partir de este universo, el proyecto reinterpreta la belleza femenina a través de la metáfora de las flores: mujeres que crecen y son regadas por los ideales de belleza hasta florecer, para después ser olvidadas cuando comienza su marchitar. La pieza explora esta idea a través del grabado, la estampación en linóleo, el transfer y el gofrado, sobre una selección de papeles artesanales, y se articula mediante una encuadernación japonesa.",
+      "descripcion": [
+        "Fanzine experimental inspirado en Armilla, una de las Ciudades Invisibles de Italo Calvino, donde el agua y las mujeres forman parte de un paisaje suspendido entre lo real y lo imaginario. A partir de este universo, el proyecto reinterpreta la belleza femenina a través de la metáfora de las flores: mujeres que crecen y son regadas por los ideales de belleza hasta florecer, para después ser olvidadas cuando comienza su marchitar.",
+        "La pieza explora esta idea a través del grabado, la estampación en linóleo, el transfer y el gofrado, sobre una selección de papeles artesanales, y se articula mediante una encuadernación japonesa."
+      ],
+      "portada": {
+        "tipo": "video",
+        "src": "assets/img/proyectos/armilla/v.mp4"
+      },
+      "grid": [
+        2,
+        1
+      ],
       "media": [
-        {
-          "tipo": "video",
-          "src": "assets/img/proyectos/armilla/v.mp4"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/armilla/4.jpg"
@@ -328,23 +519,27 @@
         }
       ]
     },
-     {
+    {
       "id": "clasico",
-      "etiquetas": [
-        "editorial",
-        "InDesign",
-        "estilo clásico",
-        "literatura"
-      ],
+      "rama": "Diseño editorial",
+      "programas": ["InDesign"],
       "año": "2025",
       "titulo": "Diccionario del Diablo (vs. Clásica)",
       "url": "proyectobase.html?id=clasico",
-      "descripcion": "Versión editorial de El diccionario del diablo de Ambrose Bierce, planteada desde una estética clásica y de tradición literaria. El proyecto desarrolla el diseño integral del libro, incluyendo sobrecubierta, cubierta, guardas y maquetación interior, junto con ilustraciones de apertura de capítulo inspiradas en el lenguaje ornamental de las letras capitulares, reinterpretadas como elementos gráficos. El conjunto busca recuperar el carácter atemporal de las ediciones clásicas y adaptarlo a una propuesta editorial contemporánea.",
+      "descripcion": [
+        "Versión editorial de El diccionario del diablo de Ambrose Bierce, planteada desde una estética clásica y de tradición literaria. El proyecto desarrolla el diseño integral del libro, incluyendo sobrecubierta, cubierta, guardas y maquetación interior, junto con ilustraciones de apertura de capítulo inspiradas en el lenguaje ornamental de las letras capitulares, reinterpretadas como elementos gráficos.",
+        "El conjunto busca recuperar el carácter atemporal de las ediciones clásicas y adaptarlo a una propuesta editorial contemporánea."
+      ],
+      "portada": {
+        "tipo": "imagen",
+        "src": "assets/img/proyectos/diccionario clasico/1.jpg"
+      },
+      "grid": [
+        1,
+        1,
+        2
+      ],
       "media": [
-        {
-          "tipo": "imagen",
-          "src": "assets/img/proyectos/diccionario clasico/1.jpg"
-        },
         {
           "tipo": "video",
           "src": "assets/img/proyectos/diccionario clasico/v.mp4"
@@ -363,24 +558,27 @@
         }
       ]
     },
-     {
+    {
       "id": "experimental",
-      "etiquetas": [
-        "editorial",
-        "Adobe InDesign y Illustrator",
-        "estilo experimental",
-        "literatura",
-        "mezcla analogía y digital"
-      ],
+      "rama": "Diseño editorial experimental",
+      "programas": ["InDesign", "Illustrator"],
       "año": "2025",
       "titulo": "Diccionario del Diablo (vs. Experimental)",
       "url": "proyectobase.html?id=experimental",
-      "descripcion": "Versión experimental de El diccionario del diablo de Ambrose Bierce, planteada desde un enfoque disruptivo e interactivo. El proyecto abarca el diseño integral de la cubierta y una maquetación interior que desafía las normas editoriales: rompe los márgenes, tacha textos y destruye la retícula de columnas. El concepto visual simula la intervención caótica de un diablillo que ha vandalizado un diccionario clásico, incorporando ilustraciones propias a bolígrafo y rotulador que invaden el espacio. Para completar la experiencia, el libro se presenta en una funda de filtro rojo que, por efecto óptico, hace invisibles las travesuras hechas en este color, un juego que se traslada al interior mediante una lámina móvil del mismo material, invitando al lector a interactuar con el caos de cada página.",
+      "descripcion": [
+        "Versión experimental de El diccionario del diablo de Ambrose Bierce, planteada desde un enfoque disruptivo e interactivo. El proyecto abarca el diseño integral de la cubierta y una maquetación interior que desafía las normas editoriales: rompe los márgenes, tacha textos y destruye la retícula de columnas.",
+        "El concepto visual simula la intervención caótica de un diablillo que ha vandalizado un diccionario clásico, incorporando ilustraciones propias a bolígrafo y rotulador que invaden el espacio.",
+        "Para completar la experiencia, el libro se presenta en una funda de filtro rojo que, por efecto óptico, hace invisibles las travesuras hechas en este color, un juego que se traslada al interior mediante una lámina móvil del mismo material, invitando al lector a interactuar con el caos de cada página."
+      ],
+      "portada": {
+        "tipo": "video",
+        "src": "assets/img/proyectos/diccionario experimental/v.mp4"
+      },
+      "grid": [
+        1,
+        2
+      ],
       "media": [
-        {
-          "tipo": "video",
-          "src": "assets/img/proyectos/diccionario experimental/v.mp4"
-        },
         {
           "tipo": "imagen",
           "src": "assets/img/proyectos/diccionario experimental/4.jpg"

@@ -1,371 +1,130 @@
+.pagina-contacto {
+    color: #101010;
+    font-family: $body;
+    .header-contacto {
+        background: linear-gradient($fondo 75%, transparent);
+        padding-bottom: 2vw;
+    }
+}
+
 .contacto {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 3.35rem;
-  padding: 24px;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 48% 43%;
+    justify-content: space-between;
+    align-items: center;
+    padding: max(100px, 9vw) 6vw 5vw;
 
-  @media (max-width: 768px) {
-      flex-direction: column;
-      gap: 2rem;
-  }
+    a { color: inherit; }
+    a:hover, a:focus-visible { color: $acento; }
+    a, button { transition: color 250ms; }
+    :focus-visible { outline: 2px solid $acento; outline-offset: 5px; }
+}
 
-  @media (max-width: 390px) {
-      flex-direction: column;
-      gap: 0.67rem;
-      padding: 13px;
-      margin-bottom: 3.35rem;
-      margin-top: 27px;
-  }
-  @media (max-width: 430px) {
-      flex-direction: column;
-      gap: 0.67rem;
-      padding: 13px;
-      margin-bottom: 3.35rem;
-      margin-top: 27px;
-  }
-
-  .textos-contacto {
-    display: flex;
-    flex-direction: column;
-    width: 33%;
-
-    @media (max-width: 768px) {
-        display: contents; 
-    }
-
-    @media (max-width: 390px) {
-        display: contents;
-    }
-    @media (max-width: 430px) {
-        display: contents;
-    }
-
-    h2 {
-        margin: 0px;
-        line-height: 87%;
-        letter-spacing: 0.15rem;
-        margin-bottom: 0.5rem;
-        font-size: 6rem;
-
-        @media (max-width: 768px) {
-            order: 1;
-            font-size: 6rem; 
-            margin-bottom: 1rem;
-        }
-
-        @media (max-width: 390px) {
-            order: 1;
-            font-size: 5rem;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-        @media (max-width: 430px) {
-            order: 1;
-            font-size: 5rem;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-    }
-
-    h4 {
-      margin: 0px;
-      font-size: 1.2rem;
-      font-weight: 500;
-      margin-top: 0rem;
-      color: $acento;
-      text-transform: uppercase;
-      width: 50%;
-      margin-bottom: 6rem;
-
-      @media (max-width: 768px) {
-          order: 2;
-          width: 100%;
-          font-size: 1.5rem;
-          margin-bottom: 2rem;
-      }
-
-      @media (max-width: 390px) {
-          order: 2;
-          width: 100%;
-          margin-top: 0;
-          padding-top: 0;
-          line-height: 1;
-          font-size: 1.3rem;
-          top: -0.67rem;
-          margin-bottom: 2rem;
-      }
-      @media (max-width: 430px) {
-          order: 2;
-          width: 100%;
-          margin-top: 0;
-          padding-top: 0;
-          line-height: 1;
-          font-size: 1.3rem;
-          top: -0.67rem;
-          margin-bottom: 2rem;
-      }
-    }
-
-    .redes-contacto {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-end;
-        margin-top: 2rem;
-        gap: 0.67rem;
-        font-size: 0.8rem;
-
-        @media (max-width: 768px) {
-            order: 4;
-            width: 100%;
-            flex-direction: row; 
-            gap: 2rem;
-        }
-
-        @media (max-width: 390px) {
-            order: 4;
-            flex-direction: column;
-            margin-top: 1.34rem;
-            width: 100%;
-            gap: 0.67rem;
-        }
-         @media (max-width: 430px) {
-            order: 4;
-            flex-direction: column;
-            margin-top: 1.34rem;
-            width: 100%;
-            gap: 0.67rem;
-        }
-
-        a {
-            margin: 0px;
-        }
-    }
-  }
-
-  .partederecha {
-    margin-left: 3.35rem;
-    width: 60%;
-    margin-top: 1.34rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 2.68rem;
-
-    @media (max-width: 768px) {
-        order: 3;
-        margin-left: 0;
+.postal {
+    position: relative;
+    h1 {
+        font: 400 min(13.5vw, 23vh)/0.95 $tittle;
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
         width: 100%;
-        gap: 1.5rem;
-    }
-
-    @media (max-width: 390px) {
-        order: 3;
-        margin-left: 0;
-        width: 100%;
-        margin-top: 1rem;
-        gap: 1rem;
-    }
-    @media (max-width: 430px) {
-        order: 3;
-        margin-left: 0;
-        width: 100%;
-        margin-top: 1rem;
-        gap: 1rem;
-    }
-
-    h5 {
-        margin: 0px;
-        
-        @media (max-width: 768px) {
-            font-size: 1.2rem;
-        }
-
-        @media (max-width: 390px) {
-            font-size: 1rem;
-        }
-        @media (max-width: 430px) {
-            font-size: 1rem;
+        span {
+            display: inline-block;
+            transform-origin: left center;
+            transform: scaleX(var(--ajuste, 0.63));
         }
     }
-
     p {
-        margin: 0px;
-        width: 30%;
-        font-size: 0.8rem;
-
-        @media (max-width: 768px) {
-            width: 70%; 
-        }
-
-        @media (max-width: 480px) {
-            width: 100%;
-            font-size: 0.8rem;
-            margin-bottom: 0.5rem;
-        }
-        @media (max-width: 430px) {
-            width: 100%;
-            font-size: 0.8rem;
-            margin-bottom: 0.5rem;
-        }
+        margin-top: 0.6em;
+        font: 500 2.45vw/1.16 $body;
+        letter-spacing: -0.045em;
+        em { color: $acento; font: italic 400 1.07em/1 $serif; }
     }
+    .redes {
+        display: grid;
+        justify-items: start;
+        gap: 0.65em;
+        margin-top: min(5vw, 8vh);
+        font: 550 max(15px, 1.24vw)/1.35 $body;
+        letter-spacing: -0.025em;
+        span { display: inline-block; color: $acento; transition: transform 250ms; }
+        a:hover span { transform: translate(3px, -3px); }
+    }
+}
 
-    .formulariochuli {
+#contacto-form {
+    display: grid;
+    gap: min(3.4vh, 2.5vw);
+    label {
+        display: grid;
+        gap: 0.55em;
+        text-transform: uppercase;
+        font-weight: 650;
+        font-size: max(12px, 0.95vw);
+        &:focus-within { color: $acento; }
+    }
+    input, textarea {
+        display: block;
         width: 100%;
-        margin-top: 3.35rem;
-
-        @media (max-width: 768px) {
-            margin-top: 2rem;
-        }
-
-        @media (max-width: 480px) {
-            margin-top: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footerRight {
-            display: flex;
-            flex-direction: column;
-            gap: 0.84rem;
-            width: 100%;
-
-            .form {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-                width: 100%;
-
-                .formContent {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 4px;
-                    width: 100%;
-
-                    &:first-child {
-                        width: 50%; 
-
-                        @media (max-width: 480px) {
-                            width: 100%;
-                        }
-                    }
-
-                    label {
-                        font-size: 1rem;
-                        font-weight: 700;
-                        letter-spacing: 0.08em;
-                        color: $negro;
-                        text-transform: uppercase;
-                        font-family: $body;
-
-                        @media (max-width: 480px) {
-                            font-size: 1rem;
-                        }
-                    }
-
-                    input, textarea {
-                        border: none;
-                        outline: none;
-                        padding: 4px 0;
-                        font-size: 1rem;
-                        background: transparent;
-                        width: 100%;
-                        font-family: $body;
-                    }
-
-                    input {
-                        border-bottom: 1px solid $negro;
-
-                        &:focus {
-                            border-bottom-color: $acento;
-                        }
-                    }
-
-                    textarea {
-                        resize: none;
-                        line-height: 1.34rem;
-
-                        background-image: repeating-linear-gradient(
-                            transparent,
-                            transparent calc(1.34rem - 1px),
-                            $negro calc(1.34rem - 1px),
-                            $negro 1.34rem
-                        );
-
-                        &:focus {
-                            background-image: repeating-linear-gradient(
-                                transparent,
-                                transparent calc(1.34rem - 1px),
-                                $acento calc(1.34rem - 1px),
-                                $acento 1.34rem
-                            );
-                        }
-                    }
-                }
-            }
-
-            button {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: center;
-                gap: 0.34rem;
-                width: fit-content;
-                padding: 0.5rem 0.8rem;
-                background: none;
-                cursor: pointer;
-                text-decoration: none !important;
-                border: 1px solid $acento;
-                margin-top: 0.67rem;
-                border-radius: 4px;
-                align-self: flex-end;
-
-                @media (max-width: 390px) {
-                    align-self: flex-start;
-                    padding: 0.5rem 0.8rem;
-                    padding-bottom: 0;
-                }
-                @media (max-width: 430px) {
-                    align-self: flex-start;
-                    padding: 0.5rem 0.8rem;
-                    padding-bottom: 0;
-                }
-
-                .small {
-                    margin: 0;
-                    text-decoration: none !important;
-                    color: $acento;
-                    text-transform: uppercase;
-                    font-weight: bold;
-                    font-size: 1rem;
-
-                    @media (max-width: 390px) {
-                        font-size: 1rem;
-                    }
-                    @media (max-width: 430px) {
-                        font-size: 1rem;
-                    }
-                }
-
-                span {
-                    @media (max-width: 480px) {
-                        font-size: 0.54rem;
-                    }
-                    @media (max-width: 430px) {
-                        font-size: 0.8rem;
-                    }
-                }
-
-                &:hover {
-                    background-color: $acento;
-                    .small, span {
-                        color: $fondo;
-                    }
-                }
-            }
-        }
+        padding: 0.25em 0 0.65em;
+        border: 0;
+        border-bottom: 1px solid #999;
+        border-radius: 0;
+        outline: none;
+        background: transparent;
+        font: 400 max(17px, 1.5vw)/1.35 $body;
+        color: #111;
+        transition: border-color 200ms;
+        &:focus { outline: none; border-color: $acento; }
+        &::placeholder { color: #737373; }
+        &[hidden] { display: none; }
     }
-  }
+    textarea { resize: vertical; min-height: 5em; }
+    button {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        color: #111;
+        font: 500 max(32px, 3.2vw)/1.2 $body;
+        letter-spacing: -0.05em;
+        svg { stroke: $acento; stroke-width: 3; fill: none; width: 1.5em; transition: transform 300ms; }
+        &:hover, &:focus-visible {
+            color: $acento;
+            svg { transform: translateX(0.18em); }
+        }
+        &:disabled { opacity: 0.55; }
+    }
+    .aviso {
+        color: #595959;
+        font-size: max(12px, 0.85vw);
+        a { text-decoration: underline !important; }
+    }
+    .estado-envio { font-size: 15px; overflow-wrap: anywhere; }
+    .estado-envio:empty { display: none; }
+}
+
+html.con-cursor:has(#contacto-form :is(input,textarea):hover) {
+    .cursor-superchuli, .flor-cursor { display: none; }
+    #contacto-form input, #contacto-form textarea { cursor: text !important; }
+}
+
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+    .pagina-contacto .header-contacto { padding-bottom: 6vw; }
+    .contacto {
+        grid-template-columns: 100%;
+        padding: calc(max(90px, 17vw) + env(safe-area-inset-top, 0px)) 6vw calc(3rem + env(safe-area-inset-bottom, 0px));
+        gap: 3rem;
+    }
+    .postal {
+        h1 { font-size: 23vw; }
+        p { font-size: min(5.7vw, 32px); }
+        .redes { margin-top: 1.6rem; font-size: max(14px, 3.6vw); }
+    }
+    #contacto-form { gap: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .contacto *, .contacto button svg { transition: none; }
 }

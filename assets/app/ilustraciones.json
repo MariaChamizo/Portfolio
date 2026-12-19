@@ -1,40 +1,49 @@
 {
     "ilustraciones": [
-        { 
-        "nombre": "portátil", 
-        "imagen": "./assets/img/sobremi/PORTATIL.svg" 
+        {
+            "nombre": "portátil",
+            "imagen": "./assets/img/sobremi/PORTATIL.svg",
+            "nota": "Aquí es donde un boceto acaba convirtiéndose en una web."
         },
-        { 
-        "nombre": "café en taza de cristal", 
-        "imagen": "./assets/img/sobremi/CAFE.svg" 
+        {
+            "nombre": "café en taza de cristal",
+            "imagen": "./assets/img/sobremi/CAFE.svg",
+            "nota": "Café, siempre en taza de cristal."
         },
-        { 
-        "nombre": "vela aromática de café o canela", 
-        "imagen": "./assets/img/sobremi/VELA.svg" 
+        {
+            "nombre": "vela aromática de café o canela",
+            "imagen": "./assets/img/sobremi/VELA.svg",
+            "nota": "Si huele a café o a canela, es mi vela."
         },
-        { 
-        "nombre": "musica", 
-        "imagen": "./assets/img/sobremi/CASCOS.svg" 
+        {
+            "nombre": "cascos",
+            "imagen": "./assets/img/sobremi/CASCOS.svg",
+            "nota": "Estudié guitarra clásica y solfeo durante siete años. Ahora también juego con el ritmo en mis animaciones."
         },
-        { 
-        "nombre": "calcetines divertidos", 
-        "imagen": "./assets/img/sobremi/CALCETINES.svg" 
+        {
+            "nombre": "calcetines divertidos",
+            "imagen": "./assets/img/sobremi/CALCETINES.svg",
+            "nota": "Los calcetines divertidos también cuentan como parte del proceso."
         },
-        { 
-        "nombre": "botella de agua", 
-        "imagen": "./assets/img/sobremi/BOTELLA.svg" 
+        {
+            "nombre": "botella de agua",
+            "imagen": "./assets/img/sobremi/BOTELLA.svg",
+            "nota": "La botella de agua, para compensar el café."
         },
-        { 
-        "nombre": "cuaderno lleno de pegatinas", 
-        "imagen": "./assets/img/sobremi/CUADERNO.svg" 
+        {
+            "nombre": "cuaderno lleno de pegatinas",
+            "imagen": "./assets/img/sobremi/CUADERNO.svg",
+            "nota": "Mi cuaderno tiene casi tantas pegatinas como ideas."
         },
-        { 
-        "nombre": "gafas", 
-        "imagen": "./assets/img/sobremi/GAFAS.svg" 
+        {
+            "nombre": "gafas",
+            "imagen": "./assets/img/sobremi/GAFAS.svg",
+            "nota": "Para acercarme un poquito más a ese píxel que se ha movido."
         },
-        { 
-        "nombre": "pinza para el pelo", 
-        "imagen": "./assets/img/sobremi/PINZA.svg" 
+        {
+            "nombre": "pinza para el pelo",
+            "imagen": "./assets/img/sobremi/PINZA.svg",
+            "nota": "Pelo recogido. Ahora sí, a trabajar."
         }
     ]
 }

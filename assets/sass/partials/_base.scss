@@ -13,9 +13,12 @@ input, button, textarea, select { //hace que estos elementos hereden la fuente d
 }
 
 //esto nada q ver con lo anterior
-html, body {
-    max-width: 100vw;
-    overflow-x: hidden; /* Esto mata el scroll horizontal de raíz */
+html {
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
 }
 
 body {

@@ -8,6 +8,8 @@
 @import 'partials/sobremi';
 @import 'partials/contacto';
 @import 'partials/proyectopeque';
+@import 'partials/homesecciones';
+@import 'partials/garden';
 html{
     @media (max-width: 480px) {
         padding-left: 0%;;
@@ -18,10 +20,10 @@ a {
     text-decoration: none !important;
 }
 
-body.con-scroll {
-    overflow-y: auto;
-    overflow-x: hidden; 
-}
+//body.con-scroll {
+   // overflow-y: auto;
+   // overflow-x: hidden; 
+//}
 
 body{
     background-color: $fondo;

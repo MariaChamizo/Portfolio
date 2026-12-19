@@ -1,130 +1,184 @@
+// WORK queda fijo. Las imágenes comparten la línea de abajo.
+.work {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: black;
+
+    .h1 {
+        position: absolute;
+        top: 19%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: min(4.8vw, 8.5vh);
+        font-weight: 400;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+}
+
 #galeria-proyectos {
+    position: relative;
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: flex-end;
-    justify-content: center;
-    gap: 0.335rem; 
-    height: 70vh;
-    width: 100vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 max(4.5vw, env(safe-area-inset-right, 0px)) max(4dvh, env(safe-area-inset-bottom, 0px)) max(4.5vw, env(safe-area-inset-left, 0px));
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
 
-    @media (max-width: 768px) {
-        justify-content: flex-start; 
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 0; 
-        scroll-snap-type: x mandatory; 
-        scroll-padding: 0 1.34rem;
-        -webkit-overflow-scrolling: touch;
+    &::-webkit-scrollbar { display: none; }
 
-        &::-webkit-scrollbar {
-            display: none;
-        }
-        -ms-overflow-style: none;  
-        scrollbar-width: none;  
+    .enlace-proyecto {
+        flex: none;
+        color: inherit;
+        transition: color 0.25s;
+        &:focus-visible { outline: 2px solid $acento; }
     }
 
-    a {
-        position: relative;
-        flex: 0 0 100.5px; 
-        height: 100.5px; 
-        cursor: pointer;
-        transform-origin: center bottom;
-        transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        text-decoration: none;
+    // Ancho, alto de portada y espacio hasta la siguiente.
+    .enlace-proyecto:nth-child(4n + 1) {
+        width: 37vw;
+        --alto: 53dvh;
+        margin-right: 4vw;
+    }
 
-        @media (max-width: 768px) {
-            scroll-snap-align: center; 
-            flex: 0 0 11rem; 
-            height: 11rem; 
+    .enlace-proyecto:nth-child(4n + 2) {
+        width: 25vw;
+        --alto: 28dvh;
+        margin-right: 6vw;
+    }
+
+    .enlace-proyecto:nth-child(4n + 3) {
+        width: 33vw;
+        --alto: 43dvh;
+        margin-right: 3vw;
+    }
+
+    .enlace-proyecto:nth-child(4n) {
+        width: 44vw;
+        --alto: 36dvh;
+        margin-right: 6vw;
+    }
+
+    .enlace-proyecto:last-child { margin-right: 0; }
+
+    &:not(:has(:focus-visible)) .centrado, .enlace-proyecto:focus-visible {
+        --subida: 3dvh;
+        --gris: 0;
+        color: $acento;
+    }
+
+    @media (hover: hover) {
+        body:has(a:hover, button:hover) & .enlace-proyecto:not(:hover) {
+            --subida: 0px;
+            --gris: 1;
+            color: inherit;
         }
 
-        .proyecto {
+        .enlace-proyecto:hover {
+            --subida: 3dvh;
+            --gris: 0;
+            color: $acento;
+        }
+    }
+
+    .info-proyecto {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8vw;
+        padding-bottom: 1.5vh;
+        font: 400 max(13px, 1vw)/1.25 $body;
+
+        .numero-proyecto {
+            font: italic max(20px, 1.8vw)/1 $serif;
+            letter-spacing: -0.05em;
+        }
+
+        h2 { font: inherit; }
+        p { margin-left: auto; font-weight: 700; }
+    }
+
+    .proyecto {
+        height: calc(var(--alto) + var(--subida, 0px));
+        overflow: hidden;
+        filter: grayscale(var(--gris, 1));
+        transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+
+        img, video {
+            display: block;
             width: 100%;
             height: 100%;
-            overflow: hidden;
-            display: block;
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center;
-                display: block;
-                transition: transform 0.6s ease;
-            }
+            object-fit: cover;
         }
+    }
 
-        .info-proyecto {
-            position: absolute;
-            top: -80.4px; 
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-            white-space: nowrap;
-
-            p {
-                color: $acento;
-                font-size: 0.8rem; 
-                margin: 0 0 0.6rem 0; 
-                font-family: $body;
+    // Las portadas se descubren desde abajo, sin desplazar la fila.
+    @media (prefers-reduced-motion: no-preference) {
+        &.con-entrada {
+            .proyecto img, .proyecto video {
+                clip-path: inset(calc(var(--recorte, 0) * 100%) 0 0);
+                transition: clip-path 0.18s ease-out;
             }
 
-            h4 {
-                color: $negro;
-                font-size: 1rem; 
-                font-weight: 800;
-                text-transform: uppercase;
-                letter-spacing: 0.335px; 
-                margin: 0;
-                font-family: $body;
+            .info-proyecto {
+                opacity: calc(1 - var(--recorte, 0));
+                transition: opacity 0.18s ease-out;
             }
 
-            @media (max-width: 768px) {
-                top: -10rem; 
-                width: 100%; 
-                padding: 1rem; 
-                box-sizing: border-box;
-                white-space: normal; 
-                margin-bottom: 1rem;
-
-                &.activa {
-                    opacity: 1;
-                }
-
-                h4 {
-                    font-size: 0.8rem; 
-                    word-wrap: break-word; 
-                    margin-bottom: 0.4rem;
-                }
+            &.esperando-logo .enlace-proyecto,
+            .enlace-proyecto:not(.visible) {
+                opacity: 0;
             }
-        }
 
-        /* --- CONTROL DEL HOVER --- */
-        &:hover, &:active {
-            @media (min-width: 769px) {
-                flex: 0 0 402px; 
-                height: 402px; 
+            &:not(.esperando-logo) .enlace-proyecto.visible {
+                $retraso: calc(var(--orden) * 0.12s);
+                $curva: cubic-bezier(0.22, 1, 0.36, 1);
 
-                .proyecto img {
-                    transform: scale(1.05);
+                .proyecto {
+                    animation: descubrir-portada 0.75s $curva $retraso backwards;
                 }
 
                 .info-proyecto {
-                    opacity: 1;
-                    transition-delay: 0.2s;
-                }
-            }
-
-            @media (max-width: 768px) {
-                flex: 0 0 11rem; 
-                height: 11rem; 
-                
-                .proyecto img {
-                    transform: scale(1);
+                    animation: subir-titulo 0.45s $curva calc(#{$retraso} + 0.25s) backwards;
                 }
             }
         }
     }
+}
+
+@keyframes descubrir-portada {
+    from { clip-path: inset(100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes subir-titulo {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (orientation: portrait) {
+    .work .h1 { font-size: min(13vw, 9svh); top: max(19%, calc(84px + env(safe-area-inset-top, 0px))); }
+
+    #galeria-proyectos {
+        .enlace-proyecto:nth-child(n) { width: 79vw; --alto: min(96vw, 49dvh); }
+        .enlace-proyecto:nth-child(even) { width: 68vw; --alto: min(62vw, 33dvh); }
+        .info-proyecto { gap: 10px; }
+    }
+
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    #galeria-proyectos {
+        .info-proyecto { font-size: 11px; }
+        .numero-proyecto { font-size: 16px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #galeria-proyectos .proyecto { transition: none; }
 }

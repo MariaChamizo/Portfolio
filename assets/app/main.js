@@ -8,102 +8,145 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    const rutaBase = "assets/";
+    activarCursor();
+    activarScrollProyectos();
+    // Los navegadores integrados pueden exigir un gesto para arrancar los vídeos.
+    function reanudarVideosVisibles() {
+        if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const selector = "video[autoplay], .niveles video, .franja-amapolas video, .brote > video";
+        document.querySelectorAll(selector).forEach(video => {
+            if (!video.muted || !video.paused || video.controls) return;
+            const rect = video.getBoundingClientRect();
+            if (rect.height && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth) {
+                video.play().catch(() => {});
+            }
+        });
+    }
+    document.addEventListener("touchend", reanudarVideosVisibles, { passive: true });
+    document.addEventListener("visibilitychange", reanudarVideosVisibles);
+    window.addEventListener("pageshow", reanudarVideosVisibles);
+    let limpiarSilabasScroll = () => {};
+
+    // Escribo la bienvenida una sola vez, al aparecer AMAPOLA.
+    const bienvenida = document.querySelector(".bienvenida");
+    const frase = bienvenida?.textContent;
+    const escribir = bienvenida && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (escribir) bienvenida.textContent = "";
+
+    function escribirBienvenida() {
+        if (!escribir) return;
+
+        if (window.TypeIt) {
+            new TypeIt(bienvenida, { speed: 90, startDelay: 0, cursor: false })
+                .type(frase)
+                .go();
+            return;
+        }
+
+        // Si no carga TypeIt, mantengo el efecto sin conexión.
+        let letra = 0;
+        const intervalo = setInterval(() => {
+            bienvenida.textContent = frase.slice(0, ++letra);
+            if (letra === frase.length) clearInterval(intervalo);
+        }, 90);
+    }
+
+    if (document.querySelector(".header-home, .header-work, .header-garden, .header-info, .header-contacto, .header-detalle") && (!window.gsap || !window.barba)) {
+        escribirBienvenida();
+        document.querySelector(".logo")?.classList.add("logo-listo");
+        activarScrollSilabas();
+        cargarGaleriaProyectos();
+        cargarDetalleProyecto();
+        return;
+    }
+
+    if (typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
+    }
+
     const logoSVG = document.querySelector("#logo-animado");
     const menuItems = document.querySelectorAll("header nav ul li");
-    const silabas = document.querySelectorAll(".silaba");
-    const infoBlocks = document.querySelectorAll(".capa1-info > div");
+    const silabas = document.querySelectorAll(".silaba span");
 
-    const footerMarquee = document.querySelector(".footer-marquee");
-    const marqueeContenido = document.querySelector(".marquee-contenido");
 
-    const rutaBase = "assets/";
+
 
     // =========================================================
-    // ANIMACIÓN FOOTER
+    // FOOTER: BOTÓN PARA VOLVER ARRIBA
+    // El footer está fuera del contenedor de Barba (no se recarga entre páginas),
+    // así que uso un solo "click" en el document y funciona en todas las páginas.
     // =========================================================
 
-    if (footerMarquee && marqueeContenido) {
-        for (let i = 0; i < 8; i++) {
-            footerMarquee.appendChild(marqueeContenido.cloneNode(true));
-        }
-    }
+    document.addEventListener("click", (e) => {
+        const botonSubir = e.target.closest(".footer-subir");
+        if (!botonSubir) return;
+
+        const reducirMovimiento =
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducirMovimiento ? "auto" : "smooth"
+        });
+    });
 
 
     // =========================================================
     // CURSOR SUPERCHULI
     // =========================================================
 
-    const cursor = document.querySelector(".cursor-superchuli");
+    function activarCursor() {
+        const punto = document.querySelector(".cursor-superchuli");
+        if (!punto) return;
 
-    function actualizarFotogramaGlobal(ruta) {
-        if (!cursor) return;
+        const flor = document.createElement("div");
+        flor.className = "flor-cursor";
+        punto.after(flor);
 
-        cursor.style.webkitMaskImage = `url('${ruta}')`;
-        cursor.style.maskImage = `url('${ruta}')`;
-    }
-
-    if (cursor) {
-
-        const florFrames = [
-            `${rutaBase}img/mouse/FLOR1.svg`,
-            `${rutaBase}img/mouse/FLOR2.svg`,
-            `${rutaBase}img/mouse/FLOR3.svg`,
-            `${rutaBase}img/mouse/FLOR4.svg`,
-            `${rutaBase}img/mouse/FLOR5.svg`,
-            `${rutaBase}img/mouse/FLOR6.svg`
-        ];
-
-        let fotogramaActual = 0;
-
-        actualizarFotogramaGlobal(florFrames[0]);
-
-        setInterval(() => {
-            fotogramaActual =
-                (fotogramaActual + 1) % florFrames.length;
-
-            actualizarFotogramaGlobal(florFrames[fotogramaActual]);
-        }, 500);
-
-
-        window.addEventListener("mousemove", (e) => {
-            gsap.to(cursor, {
-                x: e.clientX,
-                y: e.clientY,
-                duration: 0.1,
-                ease: "power2.out"
-            });
+        // Una sola flor que cambia de dibujo cada medio segundo.
+        const dibujos = [1, 2, 3, 4, 5, 6].map(numero => {
+            const imagen = new Image();
+            imagen.alt = "";
+            imagen.src = "assets/img/mouse/FLOR" + numero + ".svg";
+            return imagen;
         });
 
+        let actual = 0;
+        let intervalo;
+        flor.append(dibujos[actual]);
 
-        document
-            .querySelectorAll("a, button, .silaba, header nav ul li")
-            .forEach(el => {
+        function ocultarCursor() {
+            document.documentElement.classList.remove("con-cursor");
+            clearInterval(intervalo);
+            intervalo = null;
+        }
 
-                el.addEventListener("mouseenter", () => {
-                    gsap.to(cursor, {
-                        scale: 1,
-                        duration: 0.3,
-                        ease: "back.out(2)"
-                    });
-                });
+        window.addEventListener("pointermove", e => {
+            if (e.pointerType !== "mouse") return ocultarCursor();
 
-                el.addEventListener("mouseleave", () => {
-                    gsap.to(cursor, {
-                        scale: 1.25,
-                        duration: 0.3,
-                        ease: "power2.out"
-                    });
-                });
+            const posicion = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+            punto.style.transform = posicion;
+            flor.style.transform = posicion;
 
-            });
+            if (intervalo) return;
+            document.documentElement.classList.add("con-cursor");
+            intervalo = setInterval(() => {
+                actual = (actual + 1) % dibujos.length;
+                flor.replaceChildren(dibujos[actual]);
+            }, 500);
+        });
+
+        document.documentElement.addEventListener("pointerleave", ocultarCursor);
+        window.addEventListener("blur", ocultarCursor);
     }
-
 
     // =========================================================
     // HEADER
     // =========================================================
 
-    gsap.set("header", {
+    if (!document.querySelector(".header-home, .header-work, .header-garden, .header-info, .header-contacto, .header-detalle")) gsap.set("header", {
         position: "relative",
         zIndex: 9999
     });
@@ -148,1972 +191,942 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================================
-    // SÍLABAS INTERACTIVAS
+    // SÍLABAS CON SCROLL (sección fija: AMA → PO → LA)
     // =========================================================
 
-    function activarClicsSilabas() {
-
-        const home = document.querySelector(".home");
-
-        const silabaAMA =
-            document.querySelector("#silaba-ama");
-
-        const silabaPO =
-            document.querySelector("#silaba-po");
-
-        const silabaLA =
-            document.querySelector("#silaba-la");
-
-        const infoAMA =
-            document.querySelector(".info-sobremi-AMA");
-
-        const infoPO =
-            document.querySelector(".info-roles-PO");
-
-        const infoLA =
-            document.querySelector(".info-lugar-LA");
 
 
-        if (
-            !silabaAMA ||
-            !silabaPO ||
-            !silabaLA ||
-            !home
-        ) {
-            return;
-        }
-
-
-        const getHomeH = () =>
-            home.getBoundingClientRect().height;
-
-
-        const estado = {
-            ama: false,
-            po: false,
-            la: false
+    // Imágenes del menú al final del home.
+    function activarApartados() {
+        const menu = document.querySelector(".enlaces-home");
+        const vista = menu.querySelector(".vista-apartado");
+        const reducir = matchMedia("(prefers-reduced-motion: reduce)");
+        const escritorio = matchMedia("(min-width: 761px) and (orientation: landscape)");
+        const imagenes = {
+            "proyectos.html": [
+                "proyectos/fashion/p.jpg", "proyectos/fanzine/8.jpg",
+                "proyectos/vuelta al mundo/5.jpg", "proyectos/diccionario clasico/1.jpg"
+            ],
+            "garden.html": [
+                "proyectos/diccionario experimental/2.jpg",
+                "garden/catalalata-1.png",
+                "garden/pasaporte-de-barrio-bar.jpg"
+            ],
+            "sobremi.html": ["sobremi/FOTITO.png"],
+            "contacto.html": ["mouse/FLOR1.svg", "mouse/FLOR2.svg", "mouse/FLOR3.svg",
+                "mouse/FLOR4.svg", "mouse/FLOR5.svg", "mouse/FLOR6.svg"]
         };
+        let activo;
+        let anterior;
 
+        function mostrar(enlace, evento) {
+            if (!escritorio.matches) return;
+            const ruta = enlace.getAttribute("href");
+            const fotos = imagenes[ruta];
+            const zona = menu.getBoundingClientRect();
+            const fila = enlace.getBoundingClientRect();
+            const raton = evento && !reducir.matches;
+            const x = raton ? Math.min(1, Math.max(0, (evento.clientX - zona.left) / fila.width)) : 0.5;
+            const y = raton ? evento.clientY : fila.top + fila.height / 2;
+            const indice = raton ? Math.min(fotos.length - 1, Math.floor(x * fotos.length)) : 0;
+            const foto = fotos[indice];
 
-        gsap.set(
-            [infoAMA, infoPO, infoLA],
-            {
-                opacity: 0,
-                pointerEvents: "none"
-            }
-        );
-
-
-        function subirSilaba(el) {
-
-            gsap.killTweensOf(el);
-
-            gsap.to(el, {
-                y: -getHomeH() * 0.45,
-                color: "#FF0068",
-                duration: 0.4,
-                ease: "power3.inOut"
-            });
-
-        }
-
-
-        function bajarSilaba(el) {
-
-            gsap.killTweensOf(el);
-
-            gsap.to(el, {
-                y: 0,
-                color: "#232323",
-                duration: 0.4,
-                ease: "power3.inOut"
-            });
-
-        }
-
-
-        function mostrarInfo(el) {
-
-            if (!el) return;
-
-            gsap.killTweensOf(el);
-
-            gsap.to(el, {
-                opacity: 1,
-                duration: 0.4,
-                delay: 0.3,
-                pointerEvents: "auto",
-                ease: "power2.out"
-            });
-
-        }
-
-
-        function ocultarInfo(el) {
-
-            if (!el) return;
-
-            gsap.killTweensOf(el);
-
-            gsap.to(el, {
-                opacity: 0,
-                duration: 0.25,
-                pointerEvents: "none",
-                ease: "power2.in"
-            });
-
-        }
-
-
-        function colorearPO(activo) {
-
-            gsap.killTweensOf(silabaPO);
-
-            gsap.to(silabaPO, {
-                color: activo
-                    ? "#FF0068"
-                    : "#232323",
-                duration: 0.3
-            });
-
-        }
-
-
-        function mostrarInfoPO() {
-
-            if (!infoPO) return;
-
-            const items =
-                infoPO.querySelectorAll("li");
-
-            gsap.killTweensOf(infoPO);
-            gsap.killTweensOf(items);
-
-            gsap.set(infoPO, {
-                opacity: 1,
-                pointerEvents: "auto"
-            });
-
-            gsap.set(items, {
-                opacity: 0,
-                y: 30
-            });
-
-            gsap.to(items, {
-                opacity: 1,
-                y: 0,
-                duration: 0.4,
-                stagger: {
-                    each: 0.12,
-                    from: "end"
-                },
-                ease: "back.out(1.7)",
-                delay: 0.3
-            });
-
-        }
-
-
-        let demoTL =
-            gsap.timeline({
-                delay: 0.5
-            });
-
-
-        function resetCompleto() {
-
-            gsap.killTweensOf([
-                silabaAMA,
-                silabaPO,
-                silabaLA,
-                infoAMA,
-                infoPO,
-                infoLA
-            ]);
-
-            gsap.set(
-                [silabaAMA, silabaLA],
-                {
-                    y: 0,
-                    color: "#232323"
-                }
-            );
-
-            gsap.set(silabaPO, {
-                color: "#232323"
-            });
-
-            gsap.set(
-                [infoAMA, infoPO, infoLA],
-                {
-                    opacity: 0,
-                    pointerEvents: "none"
-                }
-            );
-
-            if (infoPO) {
-
-                gsap.set(
-                    infoPO.querySelectorAll("li"),
-                    {
-                        opacity: 0,
-                        y: 30
-                    }
-                );
-
+            if (activo !== enlace) {
+                activo?.classList.remove("activo");
+                activo = enlace;
+                activo.classList.add("activo");
+                menu.classList.add("abierto");
             }
 
-            estado.ama = false;
-            estado.po = false;
-            estado.la = false;
-
+            vista.style.setProperty("--x", x);
+            vista.style.setProperty("--y", Math.max(0, Math.min(1, (y - zona.top) / zona.height)));
+            if (anterior === foto) return;
+            anterior = foto;
+            const imagen = new Image();
+            imagen.alt = "";
+            imagen.onload = () => {
+                if (anterior !== foto) return;
+                vista.classList.toggle("retrato", ruta === "sobremi.html");
+                vista.classList.toggle("flor", ruta === "contacto.html");
+                vista.replaceChildren(imagen);
+                vista.classList.add("visible");
+            };
+            imagen.src = rutaBase + "img/" + foto;
         }
 
-
-        function matarDemo() {
-
-            if (demoTL) {
-
-                demoTL.kill();
-                demoTL = null;
-
-                resetCompleto();
-
-            }
-
+        function cerrar() {
+            activo?.classList.remove("activo");
+            activo = anterior = null;
+            menu.classList.remove("abierto");
+            vista.classList.remove("visible");
         }
 
-
-        demoTL
-            .add(() =>
-                subirSilaba(silabaAMA)
-            )
-            .add(
-                () => mostrarInfo(infoAMA),
-                "+=0.1"
-            )
-            .add(
-                () => {
-                    colorearPO(true);
-                    mostrarInfoPO();
-                },
-                "+=0.8"
-            )
-            .add(
-                () => subirSilaba(silabaLA),
-                "+=0.8"
-            )
-            .add(
-                () => mostrarInfo(infoLA),
-                "+=0.1"
-            )
-            .add(
-                () => {},
-                "+=1.5"
-            )
-            .add(
-                () => {
-                    ocultarInfo(infoLA);
-                    bajarSilaba(silabaLA);
-                }
-            )
-            .add(
-                () => {
-                    ocultarInfo(infoPO);
-                    colorearPO(false);
-                },
-                "+=0.6"
-            )
-            .add(
-                () => {
-                    ocultarInfo(infoAMA);
-                    bajarSilaba(silabaAMA);
-                },
-                "+=0.6"
-            );
-
-
-        silabaAMA.addEventListener("click", () => {
-
-            matarDemo();
-
-            if (estado.ama) {
-
-                ocultarInfo(infoAMA);
-                bajarSilaba(silabaAMA);
-
-                estado.ama = false;
-
-            } else {
-
-                subirSilaba(silabaAMA);
-                mostrarInfo(infoAMA);
-
-                estado.ama = true;
-
-            }
-
+        menu.querySelectorAll("a").forEach(enlace => {
+            enlace.onpointerenter = enlace.onpointermove = e => {
+                if (e.pointerType === "mouse") mostrar(enlace, e);
+            };
+            enlace.onpointerleave = cerrar;
+            enlace.onfocus = () => {
+                if (enlace.matches(":focus-visible")) mostrar(enlace);
+            };
+            enlace.onblur = cerrar;
         });
-
-
-        silabaPO.addEventListener("click", () => {
-
-            matarDemo();
-
-            if (estado.po) {
-
-                ocultarInfo(infoPO);
-                colorearPO(false);
-
-                estado.po = false;
-
-            } else {
-
-                mostrarInfoPO();
-                colorearPO(true);
-
-                estado.po = true;
-
-            }
-
-        });
-
-
-        silabaLA.addEventListener("click", () => {
-
-            matarDemo();
-
-            if (estado.la) {
-
-                ocultarInfo(infoLA);
-                bajarSilaba(silabaLA);
-
-                estado.la = false;
-
-            } else {
-
-                subirSilaba(silabaLA);
-                mostrarInfo(infoLA);
-
-                estado.la = true;
-
-            }
-
-        });
-
     }
 
+    function activarScrollSilabas() {
+        const recorrido = document.querySelector(".recorrido-home");
+        if (!recorrido) return;
+        limpiarSilabasScroll();
+        activarApartados();
 
-    // =========================================================
-    // SOBRE MÍ
-    // =========================================================
+        const home = recorrido.querySelector(".home");
+        const menu = document.querySelector(".header-home");
+        const enlaces = menu.querySelectorAll(".nav a");
+        const nav = menu.querySelector(".nav");
+        const recortesMenu = home.querySelectorAll('#huecos [data-paso][y="0"]');
+        const texto = document.querySelector(".infoweb .info");
+        const menuFinal = document.querySelector(".menu-final");
+        const apartados = document.querySelectorAll(".enlaces-home a");
+        const video = home.querySelector("video");
+        const foto = home.querySelector(".info-sobremi-AMA");
+        const movil = matchMedia("(orientation: portrait)");
+        const reducir = matchMedia("(prefers-reduced-motion: reduce)");
+        const fragmentos = home.querySelectorAll("#huecos [data-paso]");
+        const centro = home.querySelector(".rosa-centro");
+        const derecha = home.querySelector(".rosa-derecha");
 
-    function lanzarAnimacionesSobreMi() {
-
-        const tl = gsap.timeline({
-            defaults: {
-                ease: "power3.out"
-            },
-            delay: 1
-        });
-
-
-        tl.fromTo(
-            ".miimagen-sobremi",
-            {
-                x: "-100%",
-                opacity: 0
-            },
-            {
-                x: "0%",
-                opacity: 1,
-                duration: 1,
-                ease: "power4.out"
-            }
-        )
-
-
-        .fromTo(
-            ".presentacion .p-bold",
-            {
-                opacity: 0,
-                y: 15
-            },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.5
-            },
-            "-=0.4"
-        )
-
-
-        .fromTo(
-            ".presentacion h2",
-            {
-                opacity: 0,
-                y: 30
-            },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                ease: "back.out(1.4)"
-            },
-            "-=0.2"
-        )
-
-
-        .fromTo(
-            ".estudios",
-            {
-                opacity: 0,
-                y: 12
-            },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.5
-            },
-            "-=0.3"
-        )
-
-
-        .fromTo(
-            ".informacion button",
-            {
-                opacity: 0,
-                y: 10
-            },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.4
-            },
-            "-=0.2"
-        )
-
-
-        .fromTo(
-            ".manifiesto",
-            {
-                opacity: 0,
-                x: -20
-            },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 0.7,
-                ease: "power2.out"
-            },
-            "-=0.5"
-        )
-
-
-        .fromTo(
-            ".a-que-me-dedico",
-            {
-                opacity: 0,
-                x: 20
-            },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 0.7,
-                ease: "power2.out"
-            },
-            "-=0.6"
-        )
-
-
-        .fromTo(
-            ".cosas-que-me-gustan > p",
-            {
-                opacity: 0
-            },
-            {
-                opacity: 1,
-                duration: 0.5
-            },
-            "-=0.2"
-        )
-
-
-        .fromTo(
-            ".cosa",
-            {
-                opacity: 0,
-                y: 25
-            },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.6,
-                stagger: {
-                    each: 0.1
-                },
-                ease: "back.out(1.8)"
-            },
-            "-=0.2"
-        );
-
-
-        const cvBtn =
-            document.querySelector(".informacion button");
-
-
-        if (cvBtn) {
-
-            cvBtn.addEventListener("mousemove", (e) => {
-
-                const rect =
-                    cvBtn.getBoundingClientRect();
-
-                gsap.to(cvBtn, {
-                    x:
-                        (e.clientX -
-                            (rect.left + rect.width / 2)) *
-                        0.2,
-
-                    y:
-                        (e.clientY -
-                            (rect.top + rect.height / 2)) *
-                        0.2,
-
-                    duration: 0.3,
-                    ease: "power2.out"
-                });
-
+        // Ajusto cada sílaba al ancho del boceto cuando termina de cargar Bebas.
+        function ajustarLetras() {
+            home.style.setProperty("--media-letra", home.querySelector("#silaba-po").offsetHeight / 2 + "px");
+            const anchos = [0.26, 0.152, 0.147];
+            home.querySelectorAll(".silaba").forEach((letra, i) => {
+                letra.style.setProperty("--ancho", home.clientWidth * anchos[i] / letra.offsetWidth);
             });
-
-
-            cvBtn.addEventListener("mouseleave", () => {
-
-                gsap.to(cvBtn, {
-                    x: 0,
-                    y: 0,
-                    duration: 0.6,
-                    ease: "elastic.out(1, 0.4)"
-                });
-
-            });
-
         }
 
+        // Cada tramo pasa de 0 a 1 y se deshace al volver hacia arriba.
+        function tramo(valor, inicio, fin) {
+            return Math.max(0, Math.min(1, (valor - inicio) / (fin - inicio)));
+        }
 
-        document
-            .querySelectorAll(".cosa img")
-            .forEach(img => {
+        // Las medidas de los huecos son proporciones de la pantalla.
+        function hueco(id, x, y, ancho, alto) {
+            const rect = document.getElementById(id);
+            rect.setAttribute("x", x);
+            rect.setAttribute("y", y);
+            rect.setAttribute("width", ancho);
+            rect.setAttribute("height", alto);
+        }
 
-                if (!img.parentElement) return;
+        function animarHome() {
+            const caja = recorrido.getBoundingClientRect();
+            const alto = home.offsetHeight;
+            // El último tramo mantiene el vídeo entero sin bloquear la rueda.
+            const recorridoAnimacion = (caja.height - alto) * (reducir.matches ? 1 : 0.86);
+            const avance = tramo(-caja.top, 0, recorridoAnimacion) * 100;
+            const sobreVideo = caja.bottom > nav.offsetTop + nav.offsetHeight / 2;
+            const entrada = texto.getBoundingClientRect().top;
+            const paso = (inicio, fin) => tramo(avance, inicio, fin);
+            const estilo = home.style;
 
-                img.parentElement.addEventListener(
-                    "mouseenter",
-                    () => {
+            // AMA sube con la bienvenida y deja sitio al nombre.
+            estilo.setProperty("--ama", paso(0, 17));
+            estilo.setProperty("--nombre", paso(11, 19));
 
-                        gsap.to(img, {
-                            y: -8,
-                            rotation: 6,
-                            duration: 0.4,
-                            ease: "back.out(2)"
-                        });
+            // PO se queda quieta. Las disciplinas salen hacia arriba.
+            estilo.setProperty("--roles", paso(20, 32) * (1 - paso(63, 66)));
+            hueco("hueco-po", 0.48, movil.matches ? 0.12 : 0.16,
+                movil.matches ? 0.32 : 0.13, avance >= 32 ? (movil.matches ? 0.075 : 0.104) : 0);
 
-                    }
-                );
+            // LA, mi espacio creativo y el recorte de debajo.
+            estilo.setProperty("--la", paso(35, 48));
+            estilo.setProperty("--espacio", paso(44, 52) * (1 - paso(65, 68)));
+            hueco("hueco-la", 0.72, 0.58, 0.28, avance >= 55 ? 0.201 : 0);
 
+            estilo.setProperty("--salida-ama", 1 - paso(59, 62));
+            estilo.setProperty("--salida-la", 1 - paso(63, 66));
+            estilo.setProperty("--salida-foto", 1 - paso(69, 72));
+            estilo.setProperty("--salida-po", 1 - paso(73, 76));
 
-                img.parentElement.addEventListener(
-                    "mouseleave",
-                    () => {
-
-                        gsap.to(img, {
-                            y: 0,
-                            rotation: 0,
-                            duration: 0.5,
-                            ease: "elastic.out(1, 0.4)"
-                        });
-
-                    }
-                );
-
+            // Cada rectángulo aparece entero al llegar a su data-paso en el HTML.
+            fragmentos.forEach(fragmento => {
+                fragmento.classList.toggle("visible", avance >= Number(fragmento.dataset.paso));
             });
 
-    }
+            // El rosa deja paso al vídeo que hay debajo.
+            centro.hidden = avance < 65 || avance >= 84;
+            derecha.hidden = avance < 70 || avance >= 86;
+            estilo.setProperty("--flecha", paso(96, 100));
+            home.classList.toggle("video-abierto", avance >= 96);
+            foto.inert = avance >= 72;
 
+            // Cada enlace cambia cuando el vídeo pasa por debajo.
+            enlaces.forEach(enlace => {
+                enlace.classList.toggle("sobre-video", sobreVideo && avance >= Number(enlace.dataset.paso));
+            });
+            texto.style.opacity = 0.15 + 0.85 * tramo(alto - entrada, alto * 0.35, alto * 0.9);
 
-    // =========================================================
-    // CONTACTO
-    // =========================================================
+            // Primero WORKS y después GARDEN, INFO y CONTACT.
+            const ocultarMenu = menuFinal.getBoundingClientRect().top < alto * 0.45;
+            menu.classList.toggle("menu-oculto", ocultarMenu);
+            menu.inert = ocultarMenu;
+            const inicio = apartados[0].getBoundingClientRect().top;
+            const progreso = tramo(alto - inicio, 0, alto * 0.64);
+            apartados.forEach((apartado, i) => {
+                const opacidad = 0.15 + 0.85 * tramo(progreso, i * 0.2, i * 0.2 + 0.4);
+                apartado.style.setProperty("--opacidad", opacidad);
+            });
+        }
 
-    function lanzarAnimacionesContacto(
-        contenedor = document
-    ) {
-
-        const q =
-            gsap.utils.selector(contenedor);
-
-
-        const tl = gsap.timeline({
-            defaults: {
-                ease: "power3.out"
-            },
-            delay: 2
-        });
-
-
-        tl.fromTo(
-            q(".textos-contacto"),
-            {
-                x: "-100%",
-                autoAlpha: 0
-            },
-            {
-                x: "0%",
-                autoAlpha: 1,
-                duration: 1,
-                ease: "power4.out"
-            }
-        )
-
-
-        .fromTo(
-            q(".textos-contacto h2"),
-            {
-                autoAlpha: 0,
-                y: 30
-            },
-            {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.8,
-                ease: "back.out(1.4)"
-            },
-            "-=0.4"
-        )
-
-
-        .fromTo(
-            q(".textos-contacto h3"),
-            {
-                autoAlpha: 0,
-                y: 15
-            },
-            {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.5
-            },
-            "-=0.2"
-        )
-
-
-        .fromTo(
-            q(".redes-contacto a"),
-            {
-                autoAlpha: 0,
-                y: 10
-            },
-            {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.4,
-                stagger: {
-                    each: 0.15
+        function ajustarHome() {
+            ajustarLetras();
+            texto.parentElement.style.setProperty("--alto-menu", menu.offsetHeight + "px");
+            enlaces.forEach(enlace => {
+                const caja = enlace.getBoundingClientRect();
+                const centro = (caja.left + caja.width / 2) / home.clientWidth;
+                for (const rect of recortesMenu) {
+                    const x = Number(rect.getAttribute("x"));
+                    if (centro >= x && centro < x + Number(rect.getAttribute("width"))) {
+                        enlace.dataset.paso = rect.dataset.paso;
+                        break;
+                    }
                 }
-            },
-            "-=0.2"
-        )
+            });
+            if (reducir.matches) video.pause();
+            else video.play().catch(() => {});
+            animarHome();
+        }
 
+        ajustarHome();
+        document.fonts.ready.then(ajustarLetras);
+        window.addEventListener("resize", ajustarHome);
+        window.addEventListener("pageshow", ajustarHome);
+        reducir.addEventListener("change", ajustarHome);
 
-        .fromTo(
-            q(".partederecha h5"),
-            {
-                autoAlpha: 0,
-                x: 20
-            },
-            {
-                autoAlpha: 1,
-                x: 0,
-                duration: 0.6,
-                ease: "power2.out"
-            },
-            "-=0.5"
-        )
+        // Uso ScrollTrigger si está disponible y scroll normal sin conexión.
+        const scroll = window.ScrollTrigger && ScrollTrigger.create({
+            trigger: recorrido,
+            start: "top top",
+            end: "max",
+            onUpdate: animarHome,
+            onRefresh: animarHome
+        });
+        if (!scroll) window.addEventListener("scroll", animarHome);
 
-
-        .fromTo(
-            q(".partederecha p"),
-            {
-                autoAlpha: 0,
-                y: 12
-            },
-            {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.5
-            },
-            "-=0.3"
-        )
-
-
-        .fromTo(
-            q(".formContent"),
-            {
-                autoAlpha: 0,
-                y: 25
-            },
-            {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.6,
-                stagger: {
-                    each: 0.12
-                },
-                ease: "back.out(1.8)"
-            },
-            "-=0.2"
-        )
-
-
-        .fromTo(
-            q(".partederecha button"),
-            {
-                autoAlpha: 0,
-                y: 10
-            },
-            {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.4
-            },
-            "-=0.1"
-        );
-
+        limpiarSilabasScroll = () => {
+            menu.classList.remove("menu-oculto");
+            menu.inert = false;
+            if (scroll) scroll.kill();
+            window.removeEventListener("scroll", animarHome);
+            window.removeEventListener("resize", ajustarHome);
+            window.removeEventListener("pageshow", ajustarHome);
+            reducir.removeEventListener("change", ajustarHome);
+        };
     }
-
 
     // =========================================================
     // DETALLE DE PROYECTO
     // =========================================================
 
-    function cargarDetalleProyecto() {
+    function crearMedia(item, titulo, portada = false) {
+        const esVideo = item.tipo ? item.tipo === "video" : Boolean(item.video);
+        const pieza = document.createElement(esVideo ? "video" : "img");
 
-        const params =
-            new URLSearchParams(window.location.search);
+        if (esVideo) {
+            pieza.defaultMuted = true;
+            pieza.muted = true;
+            pieza.loop = true;
+            pieza.playsInline = true;
+            pieza.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+            pieza.controls = !pieza.autoplay;
+            pieza.setAttribute("aria-label", item.alt || titulo);
+        } else {
+            pieza.alt = item.alt || titulo;
+            if (!portada) pieza.loading = "lazy";
+        }
 
-        const proyectoId =
-            params.get("id");
+        // Si hay un fondo, se ve la pieza completa y el color rellena los márgenes.
+        if (item.fondo) {
+            pieza.classList.add("media-completa");
+            pieza.style.setProperty("--fondo-media", item.fondo);
+        }
+        pieza.src = item.src || item.video || item.imagen;
+        return pieza;
+    }
 
+    // Solo para las portadas que tienen "sonido": true.
+    function activarSonidoPortada(video) {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "sonido-portada";
+        boton.setAttribute("aria-label", "Sonido del vídeo");
 
-        if (!proyectoId) return;
+        function actualizarSonido() {
+            const activo = !video.muted && video.volume > 0;
+            boton.textContent = activo ? "Sonido ON" : "Sonido OFF";
+            boton.setAttribute("aria-pressed", String(activo));
+        }
 
-
-        fetch(`${rutaBase}app/infoproyectos.json`)
-            .then(res => {
-
-                if (!res.ok) {
-                    throw new Error(
-                        `Error cargando infoproyectos.json: ${res.status}`
-                    );
+        boton.addEventListener("click", async () => {
+            const encender = video.muted || video.volume === 0;
+            video.muted = !encender;
+            if (encender) {
+                if (video.volume === 0) video.volume = 1;
+                try {
+                    await video.play();
+                } catch {
+                    video.muted = true;
+                    video.controls = true;
                 }
+            }
+            actualizarSonido();
+        });
 
-                return res.json();
+        video.addEventListener("volumechange", actualizarSonido);
+        video.muted = false;
+        actualizarSonido();
+        // Un vídeo silenciado puede tener pista de audio. Uno sin pista no lleva botón.
+        function comprobarPista() {
+            if (video.readyState < 2) return;
+            let hayAudio = true;
+            if (video.audioTracks) hayAudio = video.audioTracks.length > 0;
+            else if ("mozHasAudio" in video) hayAudio = video.mozHasAudio;
+            else if ("webkitAudioDecodedByteCount" in video) {
+                hayAudio = video.webkitAudioDecodedByteCount > 0;
+            }
+            if (!hayAudio) return;
 
-            })
+            video.after(boton);
+            video.removeEventListener("loadeddata", comprobarPista);
+            video.removeEventListener("timeupdate", comprobarPista);
+        }
 
+        video.addEventListener("loadeddata", comprobarPista);
+        video.addEventListener("timeupdate", comprobarPista);
+        comprobarPista();
 
-            .then(data => {
+        // Si el navegador bloquea el sonido automático, mantengo el vídeo en marcha.
+        if (video.autoplay) {
+            video.play().catch(() => {
+                video.muted = true;
+                actualizarSonido();
+                video.play().catch(() => {
+                    video.controls = true;
+                });
+            });
+        }
+    }
 
-                const listaProyectos =
-                    data.infoproyectos || [];
+    // Cada número del grid indica cuántas piezas van en esa fila.
+    // También admite { "columnas": 1, "ancho": 38, "fondo": "#090d19" }.
+    function montarGrid(proyecto, contenedor) {
+        const media = proyecto.media || [];
+        let indice = 0;
+        let numeroFila = 0;
 
+        while (indice < media.length) {
+            const ajuste = proyecto.grid?.[numeroFila++] || 1;
+            const columnas = typeof ajuste === "number" ? ajuste : ajuste.columnas;
+            // Con [2, 1] la primera imagen ocupa el doble que la segunda.
+            const reparto = Array.isArray(columnas) ? columnas : null;
+            const cantidad = reparto?.length || (Number.isInteger(columnas) && columnas > 0 ? columnas : 1);
+            const piezas = media.slice(indice, indice + cantidad);
+            const fila = document.createElement("div");
+            fila.className = "fila-proyecto";
+            fila.style.setProperty("--columnas", piezas.length);
+            if (reparto) {
+                const anchos = reparto.slice(0, piezas.length).map(n => n + "fr");
+                fila.style.setProperty("--reparto", anchos.join(" "));
+            }
+            if (ajuste.espacio) fila.style.setProperty("--espacio", ajuste.espacio + "vw");
+            if (ajuste.ancho) fila.style.setProperty("--ancho", ajuste.ancho + "%");
+            if (ajuste.fondo) {
+                fila.classList.add("con-fondo");
+                fila.style.setProperty("--fondo-fila", ajuste.fondo);
+            }
+            if (ajuste.formato) fila.style.setProperty("--formato", ajuste.formato);
 
-                const indexActual =
-                    listaProyectos.findIndex(
-                        item => item.id === proyectoId
-                    );
+            piezas.forEach(item => fila.append(crearMedia(item, proyecto.titulo)));
+            contenedor.append(fila);
+            indice += piezas.length;
+        }
+    }
 
+    function enlazarProyectos(actual, trabajos, ficha) {
+        const indice = trabajos.findIndex(item => item.url === actual.url);
+        const nav = ficha.querySelector(".otros-proyectos");
+        if (indice >= 0) {
+            document.querySelector(".volver-work").href = "proyectos.html?volver=" + encodeURIComponent(actual.id);
+        }
+        if (indice < 0 || trabajos.length < 2) {
+            nav.hidden = true;
+            return;
+        }
 
-                const p =
-                    listaProyectos[indexActual];
+        function enlazar(selector, paso) {
+            const destino = trabajos[(indice + paso + trabajos.length) % trabajos.length];
+            const enlace = nav.querySelector(selector);
+            enlace.href = destino.url;
+            enlace.querySelector("em").textContent = destino.titulo;
+        }
 
+        enlazar(".anterior", -1);
+        enlazar(".siguiente", 1);
+    }
 
-                if (!p) {
-                    console.error(
-                        "No se encontró el proyecto:",
-                        proyectoId
-                    );
-                    return;
-                }
+    async function cargarDetalleProyecto() {
+        const ficha = document.querySelector(".proyecto-container");
+        if (!ficha || ficha.dataset.cargada) return;
+        ficha.dataset.cargada = "true";
 
+        const id = new URLSearchParams(location.search).get("id");
+        const menu = document.querySelector(".header-detalle");
+        const panel = ficha.querySelector(".ficha-proyecto");
+        const portada = ficha.querySelector("#proyecto-portada");
 
-                const tituloEl =
-                    document.getElementById(
-                        "proyecto-titulo"
-                    );
+        try {
+            const [datos, work] = await Promise.all(["infoproyectos", "proyectos"].map(async nombre => {
+                const respuesta = await fetch(rutaBase + "app/" + nombre + ".json");
+                if (!respuesta.ok) throw new Error(nombre + ": " + respuesta.status);
+                return respuesta.json();
+            }));
 
-                const añoEl =
-                    document.getElementById(
-                        "proyecto-año"
-                    );
+            const proyecto = datos.infoproyectos.find(item => item.id === id);
+            if (!proyecto) throw new Error("Proyecto desconocido: " + id);
 
-                const descripcionEl =
-                    document.getElementById(
-                        "proyecto-descripcion"
-                    );
+            document.title = proyecto.titulo + " | Amapola";
+            const piezaPrincipal = crearMedia(proyecto.portada, proyecto.titulo, true);
+            portada.append(piezaPrincipal);
+            const conSonido = proyecto.portada.sonido === true && piezaPrincipal.tagName === "VIDEO";
+            if (conSonido) activarSonidoPortada(piezaPrincipal);
+            ficha.querySelector("#proyecto-titulo").textContent = proyecto.titulo;
+            const fecha = ficha.querySelector("#proyecto-fecha");
+            fecha.textContent = proyecto.año || "";
+            fecha.dateTime = proyecto.año || "";
+            fecha.closest("div").hidden = !proyecto.año;
+            const rama = ficha.querySelector("#proyecto-rama");
+            rama.textContent = proyecto.rama || "";
+            rama.parentElement.hidden = !rama.textContent;
+            const programas = ficha.querySelector("#proyecto-programas");
+            programas.textContent = (proyecto.programas || []).join(", ");
+            programas.parentElement.hidden = !programas.textContent;
 
-                const enlaceEl =
-                    document.getElementById(
-                        "proyecto-enlace"
-                    );
-
-                const etiquetasEl =
-                    document.getElementById(
-                        "proyecto-etiquetas"
-                    );
-
-                const imagenesEl =
-                    document.getElementById(
-                        "proyecto-imagenes"
-                    );
-
-
-                if (tituloEl) {
-                    tituloEl.innerText = p.titulo;
-                }
-
-
-                if (añoEl) {
-                    añoEl.innerText = p.año;
-                }
-
-
-                if (descripcionEl) {
-                    descripcionEl.innerText =
-                        p.descripcion;
-                }
-
-
-                // -------------------------------------------------
-                // ENLACE EXTERNO (opcional, solo si el proyecto lo tiene)
-                // -------------------------------------------------
-
-                if (enlaceEl) {
-
-                    if (p.enlace && p.enlace.url) {
-
-                        enlaceEl.href = p.enlace.url;
-
-                        enlaceEl.innerText =
-                            p.enlace.texto || p.enlace.url;
-
-                        enlaceEl.style.display = "inline-block";
-
+            const descripcion = ficha.querySelector("#proyecto-descripcion");
+            const parrafos = Array.isArray(proyecto.descripcion) ? proyecto.descripcion : [proyecto.descripcion];
+            parrafos.forEach(texto => {
+                if (!texto) return;
+                const parrafo = document.createElement("p");
+                // Los fragmentos entre asteriscos en el JSON se muestran en cursiva.
+                texto.split(/(\*[^*]+\*)/g).forEach(fragmento => {
+                    if (fragmento.startsWith("*") && fragmento.endsWith("*") && fragmento.length > 2) {
+                        const cursiva = document.createElement("em");
+                        cursiva.textContent = fragmento.slice(1, -1);
+                        parrafo.append(cursiva);
                     } else {
-
-                        enlaceEl.style.display = "none";
-
-                        enlaceEl.removeAttribute("href");
-
+                        parrafo.append(document.createTextNode(fragmento));
                     }
-
-                }
-
-
-                // -------------------------------------------------
-                // ETIQUETAS
-                // -------------------------------------------------
-
-                if (etiquetasEl) {
-
-                    const etiquetas =
-                        Array.isArray(p.etiquetas)
-                            ? p.etiquetas
-                            : [];
-
-                    etiquetasEl.innerHTML =
-                        etiquetas
-                            .map(tag =>
-                                `<span>${String(tag).toUpperCase()}</span>`
-                            )
-                            .join("");
-
-                }
-
-
-                // -------------------------------------------------
-                // IMÁGENES Y VÍDEOS
-                // -------------------------------------------------
-
-                if (imagenesEl) {
-
-                    /*
-                     * Si existe "media" en el JSON:
-                     *
-                     * [
-                     *   {
-                     *      tipo: "imagen",
-                     *      src: "..."
-                     *   },
-                     *   {
-                     *      tipo: "video",
-                     *      src: "..."
-                     *   }
-                     * ]
-                     *
-                     * usamos ese orden.
-                     *
-                     * Si no existe "media", usamos el formato antiguo
-                     * de imagenes + videos.
-                     */
-
-                    const lista =
-                        Array.isArray(p.media)
-                            ? p.media
-                            : [
-                                ...(Array.isArray(p.videos)
-                                    ? p.videos.map(src => ({
-                                        tipo: "video",
-                                        src: src
-                                    }))
-                                    : []),
-
-                                ...(Array.isArray(p.imagenes)
-                                    ? p.imagenes.map(src => ({
-                                        tipo: "imagen",
-                                        src: src
-                                    }))
-                                    : [])
-                            ];
-
-
-                    /*
-                     * Limpiamos completamente el contenedor
-                     * antes de volver a pintar el contenido.
-                     */
-
-                    imagenesEl.innerHTML = "";
-
-
-                    lista.forEach((item, index) => {
-
-                        if (!item || !item.src) {
-                            return;
-                        }
-
-
-                        /*
-                         * Cada imagen/vídeo tiene su propia caja.
-                         *
-                         * Esto es importante porque el vídeo NO debe
-                         * definir el tamaño del contenedor según sus
-                         * dimensiones originales.
-                         */
-
-                        const mediaWrapper =
-                            document.createElement("div");
-
-                        mediaWrapper.className =
-                            "proyecto-media";
-
-
-                        // -------------------------------------------------
-                        // VÍDEO
-                        // -------------------------------------------------
-
-                        if (item.tipo === "video") {
-
-                            const video =
-                                document.createElement("video");
-
-
-                            video.src = item.src;
-
-                            video.autoplay = true;
-                            video.muted = true;
-                            video.loop = true;
-                            video.playsInline = true;
-
-                            video.setAttribute(
-                                "autoplay",
-                                ""
-                            );
-
-                            video.setAttribute(
-                                "muted",
-                                ""
-                            );
-
-                            video.setAttribute(
-                                "loop",
-                                ""
-                            );
-
-                            video.setAttribute(
-                                "playsinline",
-                                ""
-                            );
-
-
-                            /*
-                             * Estas propiedades se aplican también
-                             * desde JS para evitar que el navegador
-                             * use el tamaño natural del vídeo.
-                             */
-
-                            video.style.width = "100%";
-                            video.style.height = "100%";
-                            video.style.display = "block";
-                            video.style.objectFit = "cover";
-                            video.style.aspectRatio = "4 / 3";
-
-
-                            mediaWrapper.appendChild(video);
-
-                            imagenesEl.appendChild(
-                                mediaWrapper
-                            );
-
-
-                            /*
-                             * Intentamos reproducirlo después de
-                             * insertarlo en el DOM.
-                             */
-
-                            video.play().catch(() => {});
-
-
-                        // -------------------------------------------------
-                        // IMAGEN
-                        // -------------------------------------------------
-
-                        } else {
-
-                            const img =
-                                document.createElement("img");
-
-
-                            img.src = item.src;
-
-                            img.alt =
-                                p.titulo || "";
-
-
-                            img.style.width = "100%";
-                            img.style.height = "100%";
-                            img.style.display = "block";
-                            img.style.objectFit = "cover";
-                            img.style.aspectRatio = "4 / 3";
-
-
-                            mediaWrapper.appendChild(img);
-
-                            imagenesEl.appendChild(
-                                mediaWrapper
-                            );
-
-                        }
-
-                    });
-
-
-                    /*
-                     * Forzamos que cada wrapper tenga la misma relación
-                     * de aspecto independientemente de si contiene
-                     * una imagen o un vídeo.
-                     */
-
-                    imagenesEl
-                        .querySelectorAll(".proyecto-media")
-                        .forEach(wrapper => {
-
-                            wrapper.style.width = "100%";
-                            wrapper.style.aspectRatio = "4 / 3";
-                            wrapper.style.overflow = "hidden";
-                            wrapper.style.position = "relative";
-
-                        });
-
-                }
-
-
-                // -------------------------------------------------
-                // ANIMACIÓN INFO
-                // -------------------------------------------------
-
-                const infoCol =
-                    document.querySelector(
-                        ".info-col"
-                    );
-
-
-                if (infoCol) {
-
-                    gsap.fromTo(
-                        infoCol,
-                        {
-                            opacity: 0,
-                            x: 30
-                        },
-                        {
-                            opacity: 1,
-                            x: 0,
-                            duration: 0.8,
-                            ease: "power2.out"
-                        }
-                    );
-
-                }
-
-            })
-
-
-            .catch(err => {
-                console.error(
-                    "Error cargando el proyecto:",
-                    err
-                );
+                });
+                descripcion.append(parrafo);
             });
 
-    }
-
-
-    // =========================================================
-    // TEXTOS MOBILE DE PROYECTOS
-    // =========================================================
-
-    function animarTextosMobile() {
-
-        if (window.innerWidth > 768) {
-            return;
-        }
-
-
-        const galeria =
-            document.querySelector(
-                "#galeria-proyectos"
-            );
-
-
-        const proyectos =
-            document.querySelectorAll(
-                "#galeria-proyectos a"
-            );
-
-
-        if (
-            !galeria ||
-            proyectos.length === 0
-        ) {
-            return;
-        }
-
-
-        function actualizarProyectoActivo() {
-
-            if (galeria.scrollLeft <= 10) {
-
-                proyectos.forEach(
-                    (proyecto, index) => {
-
-                        const info =
-                            proyecto.querySelector(
-                                ".info-proyecto"
-                            );
-
-
-                        if (info) {
-
-                            if (index === 0) {
-                                info.classList.add(
-                                    "activa"
-                                );
-                            } else {
-                                info.classList.remove(
-                                    "activa"
-                                );
-                            }
-
-                        }
-
-                    }
-                );
-
-                return;
+            if (proyecto.enlace?.url) {
+                const enlace = ficha.querySelector("#proyecto-enlace");
+                enlace.href = proyecto.enlace.url;
+                enlace.textContent = proyecto.enlace.texto || proyecto.enlace.url;
+                enlace.hidden = false;
             }
 
+            const galeria = ficha.querySelector("#proyecto-imagenes");
+            if (proyecto.fondoGaleria) galeria.style.backgroundColor = proyecto.fondoGaleria;
+            montarGrid(proyecto, galeria);
+            enlazarProyectos(proyecto, work.proyectos, ficha);
 
-            let distanciaMinima =
-                Infinity;
-
-            let indiceActivo = -1;
-
-
-            const centroContenedor =
-                galeria.getBoundingClientRect().left +
-                galeria.offsetWidth / 2;
-
-
-            proyectos.forEach(
-                (proyecto, index) => {
-
-                    const rect =
-                        proyecto.getBoundingClientRect();
-
-
-                    const centroItem =
-                        rect.left +
-                        rect.width / 2;
-
-
-                    const distancia =
-                        Math.abs(
-                            centroContenedor -
-                            centroItem
-                        );
-
-
-                    if (
-                        distancia <
-                        distanciaMinima
-                    ) {
-
-                        distanciaMinima =
-                            distancia;
-
-                        indiceActivo =
-                            index;
-
-                    }
-
+            // La ficha empieza pequeña y termina de abrirse antes de llegar al menú.
+            function animarFicha() {
+                const borde = panel.getBoundingClientRect().top;
+                const alto = menu.offsetHeight;
+                if (conSonido) {
+                    portada.inert = borde <= 0;
+                    if (portada.inert && !piezaPrincipal.muted) piezaPrincipal.muted = true;
                 }
-            );
+                const recorrido = Math.max(1, portada.offsetHeight - alto);
+                const progreso = Math.min(1, Math.max(0, 1 - (borde - alto) / recorrido));
+                const apertura = progreso * progreso * (3 - 2 * progreso);
+                ficha.style.setProperty("--apertura", apertura);
+                ficha.classList.toggle("abriendo-ficha", progreso > 0 && progreso < 1);
+                // Dejo sitio para el menú cuando la ficha llega arriba.
+                const espacio = Math.max(0, alto * 1.4 - Math.max(0, borde) * 0.7);
+                panel.style.setProperty("--espacio-menu", espacio + "px");
 
+            }
 
-            proyectos.forEach(
-                (proyecto, index) => {
-
-                    const info =
-                        proyecto.querySelector(
-                            ".info-proyecto"
-                        );
-
-
-                    if (info) {
-
-                        if (
-                            index ===
-                            indiceActivo
-                        ) {
-
-                            info.classList.add(
-                                "activa"
-                            );
-
-                        } else {
-
-                            info.classList.remove(
-                                "activa"
-                            );
-
-                        }
-
-                    }
-
-                }
-            );
-
+            animarFicha();
+            window.addEventListener("scroll", animarFicha, { passive: true });
+            window.addEventListener("resize", animarFicha);
+        } catch (error) {
+            console.error(error);
+            ficha.innerHTML = '<div class="error-proyecto">No se ha podido abrir este proyecto. <a href="proyectos.html" data-barba-prevent>Volver a WORK</a></div>';
         }
-
-
-        galeria.removeEventListener(
-            "scroll",
-            actualizarProyectoActivo
-        );
-
-
-        galeria.addEventListener(
-            "scroll",
-            actualizarProyectoActivo
-        );
-
-
-        actualizarProyectoActivo();
-
     }
-
 
     // =========================================================
     // GALERÍA DE PROYECTOS
     // =========================================================
 
-    function cargarGaleriaProyectos() {
+    function activarScrollProyectos() {
+        // La rueda funciona también sobre WORK y el menú.
+        window.addEventListener("wheel", e => {
+            const galeria = document.querySelector("#galeria-proyectos");
+            if (!galeria || e.ctrlKey || galeria.scrollWidth <= galeria.clientWidth) return;
 
-        const galeria =
-            document.querySelector(
-                "#galeria-proyectos"
-            );
+            const distancia = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            const unidad = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? galeria.clientWidth : 1;
+            e.preventDefault();
+            galeria.scrollLeft += distancia * unidad;
+        }, { passive: false });
 
+        window.addEventListener("keydown", e => {
+            if (e.altKey || e.ctrlKey || e.metaKey) return;
+            const galeria = document.querySelector("#galeria-proyectos");
+            if (!galeria || !galeria.firstElementChild) return;
+            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+            e.preventDefault();
+            moverGaleria(galeria, e.key);
+        });
+    }
 
-        if (!galeria) return;
+    // Cada portada tiene un ancho distinto. Uso su posición real para las flechas.
+    function moverGaleria(galeria, tecla) {
+        const margen = galeria.firstElementChild.offsetLeft;
+        const posiciones = Array.from(galeria.children, tarjeta => tarjeta.offsetLeft - margen);
+        const actual = galeria.scrollLeft;
+        let destino = 0;
+        if (tecla === "End") destino = galeria.scrollWidth;
+        if (tecla === "ArrowRight") destino = posiciones.find(x => x > actual + 2) ?? galeria.scrollWidth;
+        if (tecla === "ArrowLeft") destino = posiciones.reverse().find(x => x < actual - 2) ?? 0;
+        galeria.scrollTo({
+            left: destino,
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+        });
+    }
 
+    function animarProyectos(galeria) {
+        const proyectos = galeria.querySelectorAll(".enlace-proyecto");
 
-        fetch(`${rutaBase}app/proyectos.json`)
-            .then(res => {
+        // El proyecto más cercano al centro de WORK, incluso entre dos portadas.
+        function marcarCentro() {
+            const centro = galeria.scrollLeft + galeria.clientWidth / 2;
+            let elegido = null;
+            let distancia = Infinity;
 
-                if (!res.ok) {
-                    throw new Error(
-                        `Error cargando proyectos.json: ${res.status}`
-                    );
+            proyectos.forEach(proyecto => {
+                const inicio = proyecto.offsetLeft;
+                const fin = inicio + proyecto.offsetWidth;
+                const separacion = Math.max(inicio - centro, centro - fin, 0);
+                if (separacion < distancia) {
+                    distancia = separacion;
+                    elegido = proyecto;
                 }
+            });
 
+            proyectos.forEach(proyecto => proyecto.classList.toggle("centrado", proyecto === elegido));
+        }
+
+        marcarCentro();
+        galeria.addEventListener("scroll", marcarCentro);
+        new ResizeObserver(marcarCentro).observe(galeria);
+
+        if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        galeria.classList.add("con-entrada");
+
+        // Al volver, las portadas que salen por la derecha se recogen hacia abajo.
+        let anterior = galeria.scrollLeft;
+
+        galeria.addEventListener("scroll", () => {
+            const posicion = galeria.scrollLeft;
+            const volver = posicion < anterior;
+            anterior = posicion;
+            const limite = posicion + galeria.clientWidth;
+
+            proyectos.forEach(proyecto => {
+                const ancho = proyecto.offsetWidth;
+                const inicio = proyecto.offsetLeft;
+                const parteVisible = (limite - inicio) / ancho;
+                // Mantengo la pista del siguiente proyecto en la vista inicial.
+                const sale = volver && inicio >= galeria.clientWidth && parteVisible < 0.55;
+                const recorte = sale ? 1 - Math.max(0, parteVisible) / 0.55 : 0;
+                proyecto.style.setProperty("--recorte", recorte);
+            });
+        });
+
+        // Entrada escalonada de los proyectos que llegan a la pantalla.
+        const observador = new IntersectionObserver(entradas => {
+            let orden = 0;
+            entradas.forEach(entrada => {
+                const proyecto = entrada.target;
+                if (!entrada.isIntersecting) {
+                    proyecto.classList.remove("visible");
+                    return;
+                }
+                proyecto.style.setProperty("--orden", orden++);
+                proyecto.classList.add("visible");
+            });
+        }, { root: galeria });
+
+        proyectos.forEach(proyecto => {
+            observador.observe(proyecto);
+        });
+    }
+
+    function cargarGaleriaProyectos() {
+        const galeria = document.querySelector("#galeria-proyectos");
+        if (!galeria || galeria.dataset.cargada) return;
+        galeria.dataset.cargada = "true";
+
+        fetch(rutaBase + "app/proyectos.json")
+            .then(res => {
+                if (!res.ok) throw new Error("Error " + res.status);
                 return res.json();
-
             })
-
-
             .then(datos => {
-
-                galeria.innerHTML = "";
-
-
-                const proyectos =
-                    datos.proyectos || [];
-
-
-                proyectos.forEach(proyecto => {
-
-                    galeria.innerHTML += `
-
-                        <a
-                            href="${proyecto.url}"
-                            class="enlace-proyecto"
-                        >
-
-                            <div class="proyecto">
-
-                                <div class="info-proyecto">
-
-                                    <p>
-                                        ${proyecto.año}
-                                    </p>
-
-                                    <h4>
-                                        ${proyecto.titulo}
-                                    </h4>
-
-                                </div>
-
-                                <img
-                                    src="${proyecto.imagen}"
-                                    alt="${proyecto.titulo}"
-                                >
-
-                            </div>
-
-                        </a>
-
-                    `;
-
+                galeria.innerHTML = datos.proyectos.map((proyecto, i) => `
+                    <a href="${proyecto.url}" class="enlace-proyecto" data-barba-prevent>
+                        <div class="info-proyecto">
+                            <span class="numero-proyecto">(${String(i + 1).padStart(2, "0")})</span>
+                            <h2>${proyecto.titulo}</h2>
+                            <p>${proyecto.año}</p>
+                        </div>
+                        <div class="proyecto"></div>
+                    </a>
+                `).join("");
+                galeria.querySelectorAll(".proyecto").forEach((portada, i) => {
+                    const pieza = crearMedia(datos.proyectos[i], "", true);
+                    pieza.draggable = false;
+                    if (pieza.tagName === "VIDEO") {
+                        if (datos.proyectos[i].poster) pieza.poster = datos.proyectos[i].poster;
+                        pieza.controls = false;
+                        pieza.preload = "metadata";
+                        pieza.setAttribute("aria-hidden", "true");
+                    }
+                    portada.append(pieza);
                 });
 
-
-                animarTextosMobile();
-
-            })
-
-
-            .catch(err => {
-
-                console.error(
-                    "Error cargando proyectos:",
-                    err
-                );
-
-            });
-
-    }
-
-
-    // =========================================================
-    // ILUSTRACIONES SOBRE MÍ
-    // =========================================================
-
-    function cargarIlustraciones() {
-
-        const galeria =
-            document.querySelector(
-                "#ilustraciones"
-            );
-
-
-        if (!galeria) return;
-
-
-        fetch(`${rutaBase}app/ilustraciones.json`)
-            .then(res => {
-
-                if (!res.ok) {
-                    throw new Error(
-                        `Error cargando ilustraciones.json: ${res.status}`
+                // Al volver desde una ficha, recupero el proyecto en la galería.
+                const volver = new URLSearchParams(location.search).get("volver");
+                if (volver) {
+                    const tarjeta = Array.from(galeria.children).find(enlace =>
+                        new URL(enlace.href).searchParams.get("id") === volver
                     );
+                    if (tarjeta) galeria.scrollLeft = tarjeta.offsetLeft + (tarjeta.offsetWidth - galeria.clientWidth) / 2;
                 }
-
-                return res.json();
-
+                animarProyectos(galeria);
             })
-
-
-            .then(datos => {
-
-                galeria.innerHTML = "";
-
-
-                const ilustraciones =
-                    datos.ilustraciones || [];
-
-
-                ilustraciones.forEach(
-                    ilustracion => {
-
-                        galeria.innerHTML += `
-
-                            <div class="cosa">
-
-                                <img
-                                    src="${ilustracion.imagen}"
-                                    alt="${ilustracion.nombre}"
-                                >
-
-                                <p>
-                                    ${ilustracion.nombre}
-                                </p>
-
-                            </div>
-
-                        `;
-
-                    }
-                );
-
-
-                lanzarAnimacionesSobreMi();
-
-            })
-
-
-            .catch(err => {
-
-                console.error(
-                    "Error cargando ilustraciones:",
-                    err
-                );
-
+            .catch(error => {
+                galeria.textContent = "No se han podido cargar los proyectos.";
+                console.error(error);
             });
-
     }
-
 
     // =========================================================
     // BARBA
     // =========================================================
 
+    // Los enlaces del menú cargan otro HTML y Barba vuelve a ejecutar once.
+    function mostrarFlorInicial() {
+        const visita = performance.getEntriesByType("navigation")[0];
+        if (visita?.type === "reload") return true;
+        if (visita?.type === "back_forward") return false;
+        if (!document.referrer) return true;
+
+        if (!/^https?:\/\//i.test(document.referrer)) return true;
+        const origen = new URL(document.referrer);
+        const carpeta = new URL("./", location.href);
+        return new URL("./", origen).href !== carpeta.href;
+    }
+
     barba.init({
 
         cacheIgnore: true,
-
         preventRunning: true,
-
         prevent: ({ el }) => {
-
             return el.closest("header") !== null;
-
         },
 
-
         transitions: [
-
             {
-
                 once(data) {
+                    const ns = data.next.namespace;
 
-                    const ns =
-                        data.next.namespace;
+                    if (ns === "detalle-proyecto") cargarDetalleProyecto();
+                    if (!logoSVG) return;
 
+                    const contenedorLogo = document.querySelector(".logo") || logoSVG;
+                    if (ns === "inicio") activarScrollSilabas();
 
-                    /*
-                     * Si entramos directamente a un proyecto,
-                     * cargamos sus datos.
-                     */
-
-                    if (
-                        ns ===
-                        "detalle-proyecto"
-                    ) {
-
-                        cargarDetalleProyecto();
-
-                        gsap.to(
-                            "#pantalla-carga-inicio",
-                            {
-                                y: "-100%",
-                                duration: 0.5,
-                                ease: "power3.inOut"
-                            }
-                        );
-
+                    if (!mostrarFlorInicial()) {
+                        contenedorLogo.classList.add("logo-listo");
+                        escribirBienvenida();
+                        if (silabas.length) {
+                            return gsap.fromTo(silabas, { y: 100, opacity: 0 }, {
+                                y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power4.out"
+                            });
+                        }
                         return;
                     }
 
-
-                    if (!logoSVG) {
-                        return;
+                    let pantalla = document.getElementById("pantalla-carga-inicio");
+                    if (!pantalla) {
+                        pantalla = document.createElement("div");
+                        pantalla.id = "pantalla-carga-inicio";
+                        document.body.prepend(pantalla);
                     }
 
+                    gsap.set(pantalla, {
+                        position: "fixed",
+                        top: 0,
+                        left: 0,
+                        width: "100vw",
+                        height: CSS.supports("height", "100dvh") ? "100dvh" : "100vh",
+                        backgroundColor: (ns === "garden" || ns === "detalle-proyecto") ? "#000" : "#FDFDFD",
+                        zIndex: 9000,
+                        display: "block",
+                        y: "0%"
+                    });
 
-                    gsap.set(
-                        "#pantalla-carga-inicio",
-                        {
-                            position: "fixed",
-                            top: 0,
-                            left: 0,
-                            width: "100vw",
-                            height:
-                                window.innerHeight +
-                                "px",
-                            backgroundColor:
-                                "#FDFDFD",
-                            zIndex: 9000,
-                            display: "block",
-                            y: "0%"
-                        }
-                    );
+                    contenedorLogo.classList.add("en-entrada");
+                    const rect = contenedorLogo.getBoundingClientRect();
 
+                    const centerX = window.innerWidth / 2 - (rect.left + (rect.width || 50) / 2);
+                    const centerY = window.innerHeight / 2 - (rect.top + (rect.height || 50) / 2);
 
-                    gsap.set(
-                        logoSVG,
-                        {
-                            clearProps: "all"
-                        }
-                    );
+                    const esMovil = window.innerWidth <= 390;
+                    const escalaMaxima = esMovil ? 2.5 : 4;
 
+                    gsap.set(contenedorLogo, {
+                        x: centerX,
+                        y: centerY,
+                        scale: 0,
+                        transformOrigin: "center center"
+                    });
 
-                    const contenedorLogo =
-                        document.querySelector(
-                            ".logo"
-                        ) || logoSVG;
+                    gsap.set(menuItems, { scale: 0, opacity: 0 });
+                    const tl = gsap.timeline({
+                        onComplete: () => contenedorLogo.classList.replace("en-entrada", "logo-listo")
+                    });
 
+                    tl
+                        .to(contenedorLogo, { scale: escalaMaxima, duration: 0.8, ease: "back.out(1.5)" })
+                        .to(contenedorLogo, { duration: 0.5 })
+                        .to(contenedorLogo, { x: 0, y: 0, scale: 1, duration: 1.2, ease: "power3.inOut" })
+                        .to(menuItems, { scale: 1, opacity: 1, duration: 0.5, stagger: 0.15, ease: "back.out(1.7)" }, "-=0.6")
+                        .to("#pantalla-carga-inicio", { y: "-100%", duration: 1, ease: "power3.inOut" }, "-=0.8");
 
-                    const rect =
-                        contenedorLogo.getBoundingClientRect();
+                    if (ns === "proyectos") {
+                        const galeria = document.querySelector("#galeria-proyectos");
+                        galeria.classList.add("esperando-logo");
+                        tl.call(() => galeria.classList.remove("esperando-logo"), [], "-=0.45");
+                    }
 
-
-                    const centerX =
-                        window.innerWidth / 2 -
-                        (
-                            rect.left +
-                            (rect.width || 50) / 2
-                        );
-
-
-                    const centerY =
-                        window.innerHeight / 2 -
-                        (
-                            rect.top +
-                            (rect.height || 50) / 2
-                        );
-
-
-                    const esMovil =
-                        window.innerWidth <= 390;
-
-
-                    const escalaMaxima =
-                        esMovil
-                            ? 2.5
-                            : 4;
-
-
-                    gsap.set(
-                        logoSVG,
-                        {
-                            x: centerX,
-                            y: centerY,
-                            scale: 0,
-                            transformOrigin:
-                                "center center"
-                        }
-                    );
-
-
-                    gsap.set(
-                        menuItems,
-                        {
-                            scale: 0,
-                            opacity: 0
-                        }
-                    );
-
-
-                    gsap.set(
-                        infoBlocks,
-                        {
-                            opacity: 0,
-                            y: 30,
-                            pointerEvents: "none"
-                        }
-                    );
-
-
-                    const tl =
-                        gsap.timeline();
-
-
-                    return tl
-
-                        .to(
-                            logoSVG,
-                            {
-                                scale: escalaMaxima,
-                                duration: 0.8,
-                                ease: "back.out(1.5)"
-                            }
-                        )
-
-                        .to(
-                            logoSVG,
-                            {
-                                duration: 0.5
-                            }
-                        )
-
-                        .to(
-                            logoSVG,
-                            {
-                                x: 0,
-                                y: 0,
-                                scale: 1,
-                                duration: 1.2,
-                                ease: "power3.inOut"
-                            }
-                        )
-
-                        .to(
-                            menuItems,
-                            {
-                                scale: 1,
-                                opacity: 1,
-                                duration: 0.5,
-                                stagger: 0.15,
-                                ease: "back.out(1.7)"
-                            },
-                            "-=0.6"
-                        )
-
-                        .to(
-                            "#pantalla-carga-inicio",
-                            {
-                                y: "-100%",
-                                duration: 1,
-                                ease: "power3.inOut"
-                            },
-                            "-=0.8"
-                        )
-
-                        .fromTo(
-                            silabas,
-                            {
-                                y: 100,
-                                opacity: 0
-                            },
-                            {
-                                y: 0,
-                                opacity: 1,
-                                duration: 1,
-                                stagger: 0.15,
-                                ease: "power4.out",
-                                onComplete:
-                                    activarClicsSilabas
-                            },
-                            "-=0.5"
-                        );
-
+                    if (ns === "inicio") tl.call(escribirBienvenida, [], "-=0.5");
+                    if (silabas.length) tl.fromTo(silabas, { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power4.out" }, "-=0.5");
+                    return tl;
                 },
-
 
                 leave(data) {
-
-                    return gsap.to(
-                        data.current.container,
-                        {
-                            opacity: 0,
-                            duration: 0.3,
-                            ease: "power2.in"
-                        }
-                    );
-
+                    return gsap.to(data.current.container, { opacity: 0, duration: 0.3, ease: "power2.in" });
                 },
 
-
                 enter(data) {
-
-                    return gsap.fromTo(
-                        data.next.container,
-                        {
-                            opacity: 0
-                        },
-                        {
-                            opacity: 1,
-                            duration: 0.4,
-                            ease: "power2.out"
-                        }
-                    );
-
+                    return gsap.fromTo(data.next.container, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
                 }
-
             }
-
         ],
-
 
         // =====================================================
         // VISTAS BARBA
         // =====================================================
 
         views: [
-
-            // -------------------------------------------------
-            // INICIO
-            // -------------------------------------------------
-
             {
-
                 namespace: "inicio",
-
                 beforeEnter() {
-
-                    document.body.classList.remove(
-                        "con-scroll"
-                    );
-
-                    document.documentElement.classList.remove(
-                        "con-scroll"
-                    );
-
+                    document.body.classList.add("con-scroll");
+                    document.documentElement.classList.add("con-scroll");
                 },
-
-                afterEnter() {
-
-                    activarClicsSilabas();
-
-                }
-
-            },
-
-
-            // -------------------------------------------------
-            // PROYECTOS
-            // -------------------------------------------------
-
-            {
-
-                namespace: "proyectos",
-
-                beforeEnter() {
-
-                    document.body.classList.add(
-                        "con-scroll"
-                    );
-
-                    document.documentElement.classList.add(
-                        "con-scroll"
-                    );
-
-                },
-
-                afterEnter() {
-
-                    cargarGaleriaProyectos();
-
-                }
-
-            },
-
-
-            // -------------------------------------------------
-            // SOBRE MÍ
-            // -------------------------------------------------
-
-            {
-
-                namespace: "sobremi",
-
-                beforeEnter() {
-
-                    document.body.classList.add(
-                        "con-scroll"
-                    );
-
-                    document.documentElement.classList.add(
-                        "con-scroll"
-                    );
-
-                },
-
-                afterEnter() {
-
-                    document.body.classList.add(
-                        "con-scroll"
-                    );
-
-                    document.documentElement.classList.add(
-                        "con-scroll"
-                    );
-
-                    cargarIlustraciones();
-
-                }
-
-            },
-
-
-            // -------------------------------------------------
-            // DETALLE PROYECTO
-            // -------------------------------------------------
-
-            {
-
-                namespace: "detalle-proyecto",
-
-                beforeEnter() {
-
-                    document.body.classList.add(
-                        "con-scroll"
-                    );
-
-                    document.documentElement.classList.add(
-                        "con-scroll"
-                    );
-
-                },
-
-
                 beforeLeave() {
-
-                    document.body.classList.remove(
-                        "con-scroll"
-                    );
-
-                    document.documentElement.classList.remove(
-                        "con-scroll"
-                    );
-
+                    limpiarSilabasScroll();
                 },
-
-
                 afterEnter() {
-
-                    cargarDetalleProyecto();
-
+                    if (document.querySelector(".header-home")) activarScrollSilabas();
+                    cargarWorksHome();
+                    revelarAlScroll();
+                    if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
                 }
-
+            },
+            {
+                namespace: "proyectos",
+                beforeEnter() {
+                    document.body.classList.add("con-scroll");
+                    document.documentElement.classList.add("con-scroll");
+                },
+                afterEnter() {
+                    cargarGaleriaProyectos();
+                }
+            },
+            {
+                namespace: "sobremi",
+                beforeEnter() {
+                    document.body.classList.add("con-scroll");
+                    document.documentElement.classList.add("con-scroll");
+                },
+                afterEnter() {
+                    document.body.classList.add("con-scroll");
+                    document.documentElement.classList.add("con-scroll");
+                }
+            },
+            {
+                namespace: "detalle-proyecto",
+                beforeEnter() {
+                    document.body.classList.add("con-scroll");
+                    document.documentElement.classList.add("con-scroll");
+                },
+                beforeLeave() {
+                    document.body.classList.remove("con-scroll");
+                    document.documentElement.classList.remove("con-scroll");
+                },
+                afterEnter() {
+                    cargarDetalleProyecto();
+                }
             }
-
         ]
-
     });
-
-
-    // =========================================================
-    // LLAMADAS INICIALES
-    // =========================================================
-
-    if (
-        document.querySelector(
-            "#galeria-proyectos"
-        )
-    ) {
-
-        cargarGaleriaProyectos();
-
-    }
-
-
-    if (
-        document.querySelector(
-            ".sobre-mi"
-        )
-    ) {
-
-        cargarIlustraciones();
-
-    }
-
-
-    if (
-        document.querySelector(
-            ".textos-contacto"
-        )
-    ) {
-
-        lanzarAnimacionesContacto();
-
-    }
 
 
     // =========================================================
     // TYPEIT
     // =========================================================
 
-    const elementoTypeIt =
-        document.querySelector("#element");
-
+    const elementoTypeIt = document.querySelector("#element");
 
     if (elementoTypeIt && typeof TypeIt !== "undefined") {
-
-        new TypeIt("#element", {
-
-            lifeLike: false,
-
-            speed: 0,
-
-            startDelay: 5000
-
-        })
-
-            .type("(")
-            .pause(236)
-
-            .type("A")
-            .pause(200)
-
-            .type("M")
-            .pause(100)
-
-            .type("A")
-            .pause(506)
-
-            .type("-")
-            .pause(235)
-
-            .type("P")
-            .pause(117)
-
-            .type("O")
-            .pause(339)
-
-            .type("-")
-            .pause(306)
-
-            .type("L")
-            .pause(86)
-
-            .type("A")
-            .pause(350)
-
-            .type(")")
-            .go();
-
+        new TypeIt("#element", { lifeLike: false, speed: 0, startDelay: 5000 })
+            .type("(").pause(236)
+            .type("A").pause(200)
+            .type("M").pause(100)
+            .type("A").pause(506)
+            .type("-").pause(235)
+            .type("P").pause(117)
+            .type("O").pause(339)
+            .type("-").pause(306)
+            .type("L").pause(86)
+            .type("A").pause(350)
+            .type(")").go();
     }
+
+    // =========================================================
+    // HOME: SOME WORKS (3 destacados)
+    // =========================================================
+
+    function cargarWorksHome() {
+
+        const grid = document.querySelector("#works-home");
+        if (!grid) return;
+
+        const idsPorDefecto = ["fw", "biennale", "armilla"];
+
+        fetch(`${rutaBase}app/proyectos.json`)
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error(`Error cargando proyectos.json: ${res.status}`);
+                }
+                return res.json();
+            })
+            .then(datos => {
+                const todos = datos.proyectos || [];
+
+                let lista = todos.filter(p => p.home).slice(0, 3);
+
+                if (lista.length === 0) {
+                    lista = idsPorDefecto
+                        .map(id => todos.find(p => p.url.endsWith(`id=${id}`)))
+                        .filter(Boolean);
+                }
+
+                grid.innerHTML = "";
+
+                lista.forEach(p => {
+                    // Detección de si la portada es vídeo o foto
+                    const rutaMedia = p.src || p.video || p.imagen || "";
+                    const esVideo = p.tipo ? p.tipo === "video" : p.video || rutaMedia.match(/\.(mp4|webm|mov)$/i);
+
+                    const mediaElement = esVideo
+                        ? `<video src="${rutaMedia}" autoplay muted loop playsinline></video>`
+                        : `<img src="${rutaMedia}" alt="${p.titulo}">`;
+
+                    grid.innerHTML += `
+                        <a href="${p.url}" class="work-card">
+                            <div class="img-wrapper">
+                                ${mediaElement}
+                            </div>
+                            <div class="work-info-wrapper">
+                                <div class="work-info">
+                                    <h4 class="p-bold">
+                                        ${p.titulo}
+                                    </h4>
+                                    <p class="p-bold">
+                                        ${p.año}
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    `;
+                });
+            })
+            .catch(err => {
+                console.error("Error cargando works de la home:", err);
+            });
+    }
+
+    // =========================================================
+    // HOME: APARICIÓN AL HACER SCROLL
+    // =========================================================
+
+    function revelarAlScroll() {
+        const items = document.querySelectorAll(".reveal");
+        if (items.length === 0) return;
+
+        if (!("IntersectionObserver" in window)) return;
+
+        document.documentElement.classList.add("js-reveal");
+
+        const observer = new IntersectionObserver((entradas) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add("visible");
+                    observer.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        items.forEach(el => observer.observe(el));
+    }
+
+
+    // =========================================================
+    // LLAMADAS INICIALES
+    // =========================================================
+
+    if (document.querySelector("#works-home")) {
+        cargarWorksHome();
+    }
+
+    if (document.querySelector("#galeria-proyectos")) {
+        cargarGaleriaProyectos();
+    }
+
+
+
+    revelarAlScroll();
 
 });
