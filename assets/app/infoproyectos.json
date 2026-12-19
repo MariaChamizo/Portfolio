@@ -335,6 +335,10 @@
         "En paralelo, un fanzine con las dimensiones de un iPhone 17 (14 × 7 cm), encuadernado con anillas metálicas, vinilos negros, papel texturizado, acetatos y alimentos traducidos a código ASCII, traslada la mecánica del *scroll* al formato táctil. Sus capítulos recorren el tiempo y los sabores perdidos, la comunicación y el desgaste de los vínculos, integrando piezas interactivas como un cadáver exquisito facial con emoticonos de teclado y una conversación de chat pensada para romperse.",
         "Así, *Buffet Visual* funciona como un espejo incómodo porque no te cobra por lo que comes, sino que te pasa la cuenta del tiempo, el sabor y la presencia real que entregas a la pantalla."
       ],
+      "enlace": {
+        "texto": "Accede a la web y disfruta de la experiencia",
+        "url": "https://lucas2084.github.io/Buffet-Visual/?"
+      },
       "portada": {
         "tipo": "video",
         "src": "assets/img/proyectos/bufete/vf.mp4"
