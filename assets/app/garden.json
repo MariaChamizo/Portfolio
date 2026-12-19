@@ -18,7 +18,7 @@
             "año": 2025,
             "carrusel": true,
             "media": [
-                "assets/img/garden/catalalata-1.jpg",
+                "assets/img/garden/catalalata-1.png",
                 "assets/img/garden/catalalata-2.jpg",
                 "assets/img/garden/catalalata-3.jpg",
                 "assets/img/garden/catalalata-4.jpg"
@@ -49,7 +49,7 @@
         },
         {
             "titulo": "Tipografía Animada",
-            "disciplina": "Animación 3D",
+            "disciplina": "Animación",
             "año": 2026,
             "carrusel": false,
             "media": [
@@ -58,7 +58,7 @@
         },
          {
             "titulo": "Thicc Stroke",
-            "disciplina": "Promocional",
+            "disciplina": "Animación",
             "año": 2026,
             "carrusel": false,
             "media": [
@@ -95,7 +95,7 @@
             "año": 2025,
             "carrusel": true,
             "media": [
-                "assets/img/garden/fotocopyarte-foto.jpg",
+                "assets/img/garden/fotocopyarte-1.png",
                 "assets/img/garden/fotocopyarte-3.jpg",
                 "assets/img/garden/fotocopyarte-4.jpg",
                 "assets/img/garden/fotocopyarte-2.jpg"
@@ -115,14 +115,26 @@
         },
         {
             "titulo": "Manifiesto del Diseño",
-            "disciplina": "Editorial",
+            "disciplina": "Fanzine",
             "año": 2024,
             "carrusel": true,
             "media": [
-                "assets/img/garden/manifiesto diseño-foto.jpg",
-                "assets/img/garden/manifiesto diseño-3.jpg",
-                "assets/img/garden/manifiesto diseño-4.jpg",
-                "assets/img/garden/manifiesto diseño-2.jpg"
+                "assets/img/garden/manifiesto-1.jpg",
+                "assets/img/garden/manifiesto-2.jpg",
+                "assets/img/garden/manifiesto-3.mp4",
+                "assets/img/garden/manifiesto-4.jpg"
+            ]
+        },
+        {
+            "titulo": "Bandcamp",
+            "disciplina": "Identidad",
+            "año": 2024,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/bc-1.png",
+                "assets/img/garden/bc-2.png",
+                "assets/img/garden/bc-3.png",
+                "assets/img/garden/bc-4.mp4"
             ]
         }
     ]
