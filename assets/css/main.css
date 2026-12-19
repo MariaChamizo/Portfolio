@@ -132,7 +132,6 @@ input, button, textarea, select {
   display: inline-block;
   vertical-align: -0.15em;
   direction: ltr;
-  -webkit-font-feature-settings: "liga";
   font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
 }
@@ -141,7 +140,8 @@ html {
   overflow-x: hidden;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+       text-size-adjust: 100%;
   scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
 }
 
@@ -456,8 +456,10 @@ header ul li .p-regular:hover {
   width: calc(14.15% + 7.6% * var(--ama));
   max-height: 37%;
   aspect-ratio: 1.302;
-  object-fit: cover;
-  object-position: center 26%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center 26%;
+     object-position: center 26%;
   filter: grayscale(1);
 }
 .home .info-sobremi-AMA .h3-regular {
@@ -523,7 +525,8 @@ header ul li .p-regular:hover {
 .home .home-video video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .home .rosa-centro, .home .rosa-derecha {
   position: absolute;
@@ -909,7 +912,8 @@ header ul li .p-regular:hover {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 @media (prefers-reduced-motion: no-preference) {
   #galeria-proyectos.con-entrada .proyecto img, #galeria-proyectos.con-entrada .proyecto video {
@@ -1089,8 +1093,10 @@ header ul li .p-regular:hover {
 .mesa .retrato-info img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 36%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center 36%;
+     object-position: center 36%;
 }
 
 .orbita {
@@ -1104,7 +1110,8 @@ header ul li .p-regular:hover {
   position: absolute;
   width: 13%;
   height: 13%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   left: calc(43.5% + 42% * cos(var(--angulo)));
   top: calc(43.5% + 42% * sin(var(--angulo)));
   animation: girar-info 90s linear infinite reverse;
@@ -1129,7 +1136,8 @@ header ul li .p-regular:hover {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .biennale-info {
@@ -1182,7 +1190,8 @@ header ul li .p-regular:hover {
   display: block;
   width: 100%;
   aspect-ratio: 1.85;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   transition: transform 650ms ease;
 }
 .formacion-info a:is(:hover, :focus-visible) img {
@@ -1273,7 +1282,9 @@ header ul li .p-regular:hover {
   font-size: max(15px, 1.1vw);
 }
 .niveles meter {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   border: none;
   border-radius: 0;
   width: 100%;
@@ -1306,13 +1317,17 @@ header ul li .p-regular:hover {
   height: auto;
   max-height: 34vw;
   display: block;
-  object-fit: contain;
-  object-position: left center;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: left center;
+     object-position: left center;
 }
 .muestra img.muestra-panoramica {
   aspect-ratio: 16/9;
-  object-fit: cover;
-  object-position: center;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
   max-height: none;
 }
 .muestra img[src$="amapola.jpg"] {
@@ -1620,6 +1635,9 @@ header ul li .p-regular:hover {
   outline: none;
   border-color: #FF0068;
 }
+#contacto-form input::-moz-placeholder, #contacto-form textarea::-moz-placeholder {
+  color: #737373;
+}
 #contacto-form input::placeholder, #contacto-form textarea::placeholder {
   color: #737373;
 }
@@ -1768,7 +1786,8 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 #proyecto-portada .sonido-portada {
   position: absolute;
@@ -1900,17 +1919,21 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   max-height: 100vh;
   max-height: 100svh;
   aspect-ratio: var(--formato, auto);
-  object-fit: cover;
-  object-position: center;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
 }
 
 .fila-proyecto img[src$="/fanzine/8.jpg"] {
-  object-position: center 8%;
+  -o-object-position: center 8%;
+     object-position: center 8%;
 }
 
 #proyecto-portada .media-completa,
 .fila-proyecto .media-completa {
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   background-color: var(--fondo-media);
 }
 
@@ -2098,14 +2121,17 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .infoweb .vista-apartado.retrato img {
-  object-position: center 26%;
+  -o-object-position: center 26%;
+     object-position: center 26%;
   filter: grayscale(1);
 }
 .infoweb .vista-apartado.flor img {
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   transform: translateX(-100%);
   filter: drop-shadow(min(27vw, 44vh) 0 0 #FF0068);
 }
@@ -2219,7 +2245,8 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   .filtros-garden {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    column-gap: 4px;
+    -moz-column-gap: 4px;
+         column-gap: 4px;
     max-width: 390px;
   }
   .filtros-garden button {
@@ -2273,7 +2300,8 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   width: 100%;
   max-height: var(--alto-pieza);
   display: block;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .brote figcaption {
   display: block;
@@ -2329,7 +2357,9 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   width: 100%;
   max-height: var(--alto-pieza);
   touch-action: pan-y pinch-zoom;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   cursor: pointer;
 }
 .pista-garden.ajustar-al-marco {
@@ -2337,8 +2367,10 @@ html.con-cursor:has(#contacto-form :is(input, textarea):hover) #contacto-form in
   margin-inline: auto;
 }
 .pista-garden.ajustar-al-marco img, .pista-garden.ajustar-al-marco video {
-  object-fit: cover;
-  object-position: center;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
 }
 .pista-garden img, .pista-garden video {
   position: absolute;
@@ -2434,6 +2466,4 @@ a {
 
 body {
   background-color: #FDFDFD;
-}
-
-/*# sourceMappingURL=main.css.map */
+}/*# sourceMappingURL=main.css.map */
