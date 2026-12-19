@@ -206,7 +206,8 @@
         color: #767676;
         cursor: pointer;
         &[aria-expanded="true"] { color: #111; }
-        &[aria-expanded="true"]::after { content: " ↘"; color: $acento; }
+        .material-symbols-outlined { display: none; color: $acento; font-size: 0.9em; }
+        &[aria-expanded="true"] .material-symbols-outlined { display: inline-block; }
     }
     label {
         display: grid;

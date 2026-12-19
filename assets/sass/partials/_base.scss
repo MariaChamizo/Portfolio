@@ -12,6 +12,32 @@ input, button, textarea, select { //hace que estos elementos hereden la fuente d
     font-family: inherit;
 }
 
+// Iconos de flechas locales para que no dependan del navegador ni de los emojis.
+@font-face {
+    font-family: "Material Symbols Arrows";
+    src: url("../fonts/material-symbols-arrows.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+}
+
+.material-symbols-outlined {
+    font-family: "Material Symbols Arrows", "Material Symbols Outlined";
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.1em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: -0.15em;
+    direction: ltr;
+    -webkit-font-feature-settings: "liga";
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
 //esto nada q ver con lo anterior
 html {
     overflow-x: hidden;
