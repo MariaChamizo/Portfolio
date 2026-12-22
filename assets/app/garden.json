@@ -25,31 +25,21 @@
             ]
         },
         {
-            "titulo": "Pasaporte de barrio",
-            "disciplina": "Diseño Social",
-            "año": 2025,
-            "carrusel": true,
-            "media": [
-                "assets/img/garden/pasaporte-de-barrio-bar.jpg",
-                "assets/img/garden/pasaporte-de-barrio-panaderia.jpg",
-                "assets/img/garden/pasaporte-de-barrio-pasaporte.jpg"
-            ]
-        },
-        {
             "titulo": "Biennale de la Danse",
-            "disciplina": "Cartelería",
+            "disciplina": "Editorial",
             "año": 2025,
             "carrusel": true,
             "media": [
-                "assets/img/garden/biennale-verde.jpg",
+                "assets/img/garden/biennale-los3.jpg",
                 "assets/img/garden/biennale-3.jpg",
                 "assets/img/garden/biennale-2.jpg",
-                "assets/img/garden/biennale-los3.jpg"
+                 "assets/img/garden/biennale-verde.jpg"
+                
             ]
         },
         {
             "titulo": "Tipografía Animada",
-            "disciplina": "Animación",
+            "disciplina": "Motion Graphics",
             "año": 2026,
             "carrusel": false,
             "media": [
@@ -58,7 +48,7 @@
         },
          {
             "titulo": "Thicc Stroke",
-            "disciplina": "Animación",
+            "disciplina": "Motion Graphics",
             "año": 2026,
             "carrusel": false,
             "media": [
@@ -67,38 +57,26 @@
         },
         {
             "titulo": "La vuelta al mundo en 8 pliegos",
-            "disciplina": "Fanzine",
+            "disciplina": "Editorial",
             "año": 2024,
             "carrusel": true,
             "media": [
-                "assets/img/garden/vuelta-al-mundo-1.jpg",
                 "assets/img/proyectos/vuelta al mundo/2.jpg",
                 "assets/img/proyectos/vuelta al mundo/3.jpg",
                 "assets/img/proyectos/vuelta al mundo/4.jpg",
                 "assets/img/proyectos/vuelta al mundo/5.jpg",
-                "assets/img/garden/vuelta-al-mundo-6.jpg"
+                "assets/img/garden/vuelta-al-mundo-6.jpg",
+                "assets/img/garden/vuelta-al-mundo-1.jpg"
             ]
         },
         {
             "titulo": "La fábrica de la desinformación",
-            "disciplina": "Infografía",
+            "disciplina": "Editorial",
             "año": 2025,
             "carrusel": true,
             "media": [
                 "assets/img/garden/desinformacion-infografia.jpg",
                 "assets/img/garden/desinformacion-sinmockup.jpg"
-            ]
-        },
-        {
-            "titulo": "Fotocopyarte",
-            "disciplina": "Identidad",
-            "año": 2025,
-            "carrusel": true,
-            "media": [
-                "assets/img/garden/fotocopyarte-1.png",
-                "assets/img/garden/fotocopyarte-3.jpg",
-                "assets/img/garden/fotocopyarte-4.jpg",
-                "assets/img/garden/fotocopyarte-2.jpg"
             ]
         },
         {
@@ -115,7 +93,7 @@
         },
         {
             "titulo": "Manifiesto del Diseño",
-            "disciplina": "Fanzine",
+            "disciplina": "Editorial",
             "año": 2024,
             "carrusel": true,
             "media": [
@@ -126,6 +104,56 @@
             ]
         },
         {
+            "titulo": "Lo Trágico",
+            "disciplina": "Editorial",
+            "año": 2026,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/tragico.jpg",
+                "assets/img/garden/carteltragico.png"
+            ]
+        },
+        {
+            "titulo": "Teenage Dream",
+            "disciplina": "Dirección de arte",
+            "año": 2026,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/f1.jpg",
+                "assets/img/garden/f2.jpg",
+                "assets/img/garden/vinilo.png"
+            ]
+        },
+        {
+            "titulo": "When we all fall asleep, where do we go?",
+            "disciplina": "Dirección de arte",
+            "año": 2026,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/s1.jpg",
+                "assets/img/garden/s2.jpg",
+                "assets/img/garden/s3.jpg"
+            ]
+        },
+        {
+            "titulo": "Flores de MediaPipe",
+            "disciplina": "Programación creativa",
+            "año": 2026,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/mediapipe.mp4"
+            ]
+        },
+         {
+            "titulo": "Umbral (plataforma web de tipografía experimental)",
+            "disciplina": "Programación creativa",
+            "año": 2026,
+            "carrusel": true,
+            "media": [
+                "assets/img/garden/umbral.mp4"
+            ]
+        },
+        {
             "titulo": "Bandcamp",
             "disciplina": "Identidad",
             "año": 2024,
@@ -133,8 +161,7 @@
             "media": [
                 "assets/img/garden/bc-1.png",
                 "assets/img/garden/bc-2.png",
-                "assets/img/garden/bc-3.png",
-                "assets/img/garden/bc-4.mp4"
+                "assets/img/garden/bc-3.png"
             ]
         }
     ]
